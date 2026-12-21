@@ -167,7 +167,6 @@ export default function Creations({
             <br />
             <em>{copy.interactive.title2}</em>
           </h2>
-          <p>{copy.interactive.subtitle}</p>
         </div>
         <div className="cr-live">
           <article className="cr-live-piece is-banner">

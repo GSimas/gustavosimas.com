@@ -357,9 +357,39 @@ img {
   transition: text-decoration-color 0.2s;
 }
 
-.desktop-nav a:hover {
+.desktop-nav a:not([aria-current]):hover {
   text-decoration: underline 2px var(--accent);
   text-underline-offset: 6px;
+}
+
+/* The section on screen: a torn green label behind the link. */
+.site-header nav a {
+  position: relative;
+  isolation: isolate;
+}
+
+.site-header nav a::before {
+  content: "";
+  position: absolute;
+  inset: 2px -9px;
+  z-index: -1;
+  background: var(--accent-fill);
+  clip-path: polygon(0 4px, 60% 0, 100% 3px, 99% calc(100% - 3px), 40% 100%, 1% calc(100% - 4px));
+  scale: 0 1;
+  transform-origin: left;
+  transition: scale 0.25s cubic-bezier(0.2, 0, 0.1, 1);
+}
+
+.mobile-nav a::before {
+  inset: 4px 0;
+}
+
+.site-header nav a[aria-current] {
+  color: var(--ink);
+}
+
+.site-header nav a[aria-current]::before {
+  scale: 1;
 }
 
 .site-header nav a > svg {
@@ -375,8 +405,11 @@ img {
 }
 
 .site-header nav a:hover > svg:first-child {
-  color: var(--accent);
   rotate: -10deg;
+}
+
+.site-header nav a:not([aria-current]):hover > svg:first-child {
+  color: var(--accent);
 }
 
 .header-actions {
@@ -1235,6 +1268,9 @@ img {
 }
 .visual-tokenlab {
   background: #050906;
+}
+.visual-literadados {
+  background: #fff;
 }
 .visual-onepdf {
   background: #f1eee7;

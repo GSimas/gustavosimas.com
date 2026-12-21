@@ -48,6 +48,17 @@ export const projects: Project[] = [
     image: "/assets/guma-cover.svg",
   },
   {
+    title: "Literadados",
+    category: "Tecnologia",
+    art: true,
+    year: "2026",
+    description:
+      "Dados abertos sobre literatura e leitura no Brasil: prêmios, autores, eventos, editoras, livrarias e indicadores de leitura, com fonte em cada número.",
+    href: "https://literadados.gustavosimas.com/",
+    visual: "literadados",
+    image: "/assets/literadados-cover.svg",
+  },
+  {
     title: "Tecnogonia: criando tecnologias que nos criam",
     category: "Literatura",
     art: false,
@@ -371,6 +382,10 @@ export const projectTranslationsEn: Record<string, { title: string; description:
     title: "TokenLab",
     description: "A local analyzer for counting tokens, simulating chunking strategies and estimating load, overlap and requests before indexing knowledge bases in RAG pipelines.",
   },
+  Literadados: {
+    title: "Literadados",
+    description: "Open data on literature and reading in Brazil: awards, authors, events, publishers, bookstores and reading indicators, with a source for every number.",
+  },
   OnePDF: {
     title: "OnePDF",
     description: "A kit of 26 tools to merge, organize, convert, edit, sign and protect PDFs. Everything runs in the browser, with no account and no file uploads.",
@@ -491,9 +506,9 @@ export const portfolioCopy = {
     },
     axes: {
       label: "Eixos de atuação",
-      title1: "Três verbos.",
-      title2: "Uma mesma visão intelectual.",
-      subtitle: "Os três verbos não funcionam como caixas isoladas. São movimentos complementares de uma mesma ecologia de pensamento e criação.",
+      title1: "Três verbos,",
+      title2: "uma mesma visão",
+      subtitle: "Movimentos complementares de uma mesma ecologia de pensamento e criação",
       cards: [
         { title: "Investigar", description: "Produzir conceitos, perguntas e métodos para compreender conhecimento, inteligência artificial, aprendizagem e sociedade.", tags: ["Ecologia do conhecimento", "IA e sociedade", "Governança sociotécnica", "Pesquisa acadêmica"] },
         { title: "Sistematizar", description: "Transformar pesquisa e estratégia em sistemas, modelos de dados, arquiteturas conceituais e metodologias de inovação úteis.", tags: ["Engenharia do conhecimento", "Governança de IA", "Metodologias de inovação", "Modelagem de dados"] },
@@ -596,9 +611,9 @@ export const portfolioCopy = {
     },
     axes: {
       label: "Fields of practice",
-      title1: "Three verbs.",
-      title2: "One intellectual vision.",
-      subtitle: "The three verbs are not isolated boxes. They are complementary movements within the same ecology of thought and creation.",
+      title1: "Three verbs,",
+      title2: "one shared vision",
+      subtitle: "Complementary movements within the same ecology of thought and creation",
       cards: [
         { title: "Investigate", description: "Develop concepts, questions and methods to understand knowledge, artificial intelligence, learning and society.", tags: ["Knowledge ecology", "AI and society", "Sociotechnical governance", "Academic research"] },
         { title: "Systematize", description: "Turn research and strategy into systems, data models, conceptual architectures and useful innovation methodologies.", tags: ["Knowledge engineering", "AI governance", "Innovation methodologies", "Data modeling"] },

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Capa autoral do Literadados</title>
+  <desc id="desc">Lombadas coloridas de livros em uma estante, com alturas diferentes como as barras de um gráfico.</desc>
+  <defs>
+    <pattern id="grade" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#3d0075" stroke-opacity=".13"/></pattern>
+  </defs>
+  <rect width="1200" height="760" fill="#fff"/>
+  <rect width="1200" height="760" fill="url(#grade)"/>
+  <g font-family="Outfit, 'Avenir Next', Arial, sans-serif" font-weight="800" letter-spacing="-1">
+  <text x="70" y="112" fill="#8800ee" font-size="46" letter-spacing="-2.5">literadados</text>
+  <g fill="#161616" font-size="64" letter-spacing="-3"><text x="68" y="236">dados sobre</text><text x="68" y="302">literatura</text><text x="68" y="368">e leitura</text></g>
+  <path d="M478 209L525 202L572 211V470H478Z" fill="#7ed957"/>
+  <text transform="translate(536 448) rotate(-90)" fill="#161616" font-size="33">prêmios</text>
+  <path d="M576 263L623 256L670 265V470H576Z" fill="#161616"/>
+  <text transform="translate(634 448) rotate(-90)" fill="#fff" font-size="33">autores</text>
+  <path d="M674 229L721 222L768 231V470H674Z" fill="#0066ff"/>
+  <text transform="translate(732 448) rotate(-90)" fill="#fff" font-size="33">eventos</text>
+  <path d="M772 177L819 170L866 179V470H772Z" fill="#f2b632"/>
+  <text transform="translate(830 448) rotate(-90)" fill="#161616" font-size="33">editoras</text>
+  <path d="M870 251L917 244L964 253V470H870Z" fill="#3d0075"/>
+  <text transform="translate(928 448) rotate(-90)" fill="#fff" font-size="33">livrarias</text>
+  <path d="M968 195L1015 188L1062 197V470H968Z" fill="#8800ee"/>
+  <text transform="translate(1026 448) rotate(-90)" fill="#fff" font-size="33">leitura</text>
+  <path d="M1066 237L1113 230L1160 239V470H1066Z" fill="#dcf87c"/>
+  <text transform="translate(1124 448) rotate(-90)" fill="#161616" font-size="33">cidades</text>
+  <path d="M60 470H1140V486H60Z" fill="#161616"/>
+  <text x="70" y="600" fill="#161616" font-size="40">prêmios, autores, eventos, editoras e livrarias</text>
+  <text x="70" y="652" fill="#8800ee" font-size="40">com fonte em cada número</text>
+  </g>
+</svg>

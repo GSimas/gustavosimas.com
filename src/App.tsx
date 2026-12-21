@@ -53,6 +53,7 @@ import {
 const PROJECTS_PER_PAGE = 6;
 
 const cutout = (name: string) => `/assets/rasgo/${name}.webp`;
+const SECTION_LINKS = ["#manifesto", "#trabalhos", "#trajetoria"];
 const AXIS_CUTOUTS = ["microscopio", "maquina-underwood", "mao-gramofone"];
 
 // Which side of the torn page something belongs to.
@@ -209,6 +210,24 @@ function Portfolio({
     setProjectDirection(0);
   }, [filter, deferredSearch]);
 
+  // The menu marks the last of its sections to pass a line a third of the way
+  // down the screen; the hero comes before them all, so it marks none.
+  const [activeHref, setActiveHref] = useState("");
+  useEffect(() => {
+    const sections = Array.from(document.querySelectorAll<HTMLElement>("main > section"));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const here = entries.filter((entry) => entry.isIntersecting).at(-1)?.target as HTMLElement | undefined;
+        if (!here) return;
+        const passed = sections.slice(0, sections.indexOf(here) + 1);
+        setActiveHref(passed.map(({ id }) => `#${id}`).filter((href) => SECTION_LINKS.includes(href)).at(-1) ?? "");
+      },
+      { rootMargin: "-35% 0px -65% 0px" },
+    );
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
   const turnProjectPage = (to: number) => {
     setProjectDirection(to > currentProjectPage ? 1 : -1);
     setProjectPage(to);
@@ -296,7 +315,7 @@ function Portfolio({
                   {label}
                 </a>
               ) : (
-                <a key={href} href={href}>
+                <a key={href} href={href} aria-current={href === activeHref ? "location" : undefined}>
                   <Icon size={17} />
                   {label}
                 </a>
@@ -310,6 +329,7 @@ function Portfolio({
                   <a
                     key={href}
                     href={href}
+                    aria-current={href === activeHref ? "location" : undefined}
                     onClick={(e) => {
                       setMenu(false);
                       if (isRoute) {
