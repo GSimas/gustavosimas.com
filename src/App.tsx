@@ -16,26 +16,28 @@ const Creations = lazy(loadCreations);
 import {
   ArrowDown,
   ArrowUpRight,
-  BrainCircuit,
   ChevronLeft,
   ChevronRight,
   Contrast,
   ExternalLink,
+  FileUser,
+  FlaskConical,
   Github,
   Globe,
   Instagram,
+  LayoutGrid,
   Library,
   Linkedin,
   Menu,
   Moon,
   Music2,
-  Network,
-  Palette,
+  Route,
+  ScrollText,
   Search,
-  Sparkles,
   Sun,
   Volume2,
   X,
+  type LucideIcon,
 } from "lucide-react";
 import {
   projects,
@@ -47,6 +49,15 @@ import {
   type Language,
   type Project,
 } from "./content";
+
+const PROJECTS_PER_PAGE = 6;
+
+const cutout = (name: string) => `/assets/rasgo/${name}.webp`;
+const AXIS_CUTOUTS = ["microscopio", "maquina-underwood", "mao-gramofone"];
+
+// Which side of the torn page something belongs to.
+const worldClass = (art: boolean) => (art ? "world-art framed" : "world-science");
+const ART_CATEGORIES: Category[] = ["Literatura", "Audiovisual", "Jogos"];
 
 // Pages of the portfolio roll sideways: the one leaving slides out the way the
 // reader is heading, the one arriving comes in from the opposite edge.
@@ -133,7 +144,7 @@ function Portfolio({
   language: Language;
   setLanguage: React.Dispatch<React.SetStateAction<Language>>;
 }) {
-  const [theme, setTheme] = useState<"dark" | "light">(() => (localStorage.getItem("theme") as "dark" | "light") || "dark");
+  const [theme, setTheme] = useState<"dark" | "light">(() => (localStorage.getItem("theme") as "dark" | "light") || "light");
   const [contrast, setContrast] = useState(false);
   const [fontSize, setFontSize] = useState(() => {
     const storedStep = Number(localStorage.getItem("font-size-step"));
@@ -145,9 +156,6 @@ function Portfolio({
   // Which way the pages roll: +1 forwards, -1 back, 0 when the list itself
   // changed under the reader and there is nothing to roll away from.
   const [projectDirection, setProjectDirection] = useState(0);
-  // Cards per row, as the grid itself lays them out: three at full width, two
-  // from 1100px down, one on a phone.
-  const [projectColumns, setProjectColumns] = useState(3);
   const [projectSearch, setProjectSearch] = useState("");
   // The field echoes every keystroke at once; the grid catches up at low
   // priority, so typing never waits on cards re-rendering.
@@ -188,141 +196,81 @@ function Portfolio({
     });
   }, [filter, deferredSearch, language]);
 
-  useEffect(() => {
-    const wide = window.matchMedia("(min-width: 1101px)");
-    const medium = window.matchMedia("(min-width: 821px)");
-    const read = () => setProjectColumns(wide.matches ? 3 : medium.matches ? 2 : 1);
-    read();
-    wide.addEventListener("change", read);
-    medium.addEventListener("change", read);
-    return () => {
-      wide.removeEventListener("change", read);
-      medium.removeEventListener("change", read);
-    };
-  }, []);
-
-  // Two rows per page. The grid is twelve columns wide and a featured card takes
-  // six of them against a normal card's four, so the pages are packed the way
-  // the grid itself wraps — by columns, not by how many cards there are — which
-  // is what keeps every page exactly two rows tall.
-  const projectPages = useMemo(() => {
-    const span = (project: Project) => {
-      if (projectColumns === 1) return 12;
-      if (projectColumns === 2) return 6;
-      return project.featured ? 6 : 4;
-    };
-    const pages: Project[][] = [];
-    let current: Project[] = [];
-    let rows = 0;
-    let used = 0;
-    for (const project of visibleProjects) {
-      const cost = span(project);
-      if (used + cost > 12) {
-        rows += 1;
-        used = 0;
-      }
-      if (rows >= 2) {
-        pages.push(current);
-        current = [];
-        rows = 0;
-      }
-      current.push(project);
-      used += cost;
-    }
-    if (current.length) pages.push(current);
-    return pages;
-  }, [visibleProjects, projectColumns]);
-
-  const projectPageCount = Math.max(1, projectPages.length);
+  const projectPageCount = Math.max(1, Math.ceil(visibleProjects.length / PROJECTS_PER_PAGE));
   const currentProjectPage = Math.min(projectPage, projectPageCount - 1);
-  const pagedProjects = projectPages[currentProjectPage] ?? [];
+  const pagedProjects = visibleProjects.slice(
+    currentProjectPage * PROJECTS_PER_PAGE,
+    (currentProjectPage + 1) * PROJECTS_PER_PAGE,
+  );
 
   // A new filter or search starts its results from the top, without rolling.
   useEffect(() => {
     setProjectPage(0);
     setProjectDirection(0);
-  }, [filter, deferredSearch, projectColumns]);
+  }, [filter, deferredSearch]);
 
   const turnProjectPage = (to: number) => {
     setProjectDirection(to > currentProjectPage ? 1 : -1);
     setProjectPage(to);
   };
 
-  const navigation: Array<{ label: string; href: string; isRoute?: boolean }> = [
-    { label: copy.nav[0], href: "#manifesto" },
-    { label: copy.nav[1], href: "#trabalhos" },
-    { label: copy.nav[2], href: "#trajetoria" },
-    { label: copy.nav[3], href: "/curriculo", isRoute: true },
-    { label: copy.nav[4], href: "/criacoes", isRoute: true },
+  const navigation: Array<{ label: string; Icon: LucideIcon; href: string; isRoute?: boolean }> = [
+    { label: copy.nav[0], Icon: ScrollText, href: "#manifesto" },
+    { label: copy.nav[1], Icon: LayoutGrid, href: "#trabalhos" },
+    { label: copy.nav[2], Icon: Route, href: "#trajetoria" },
+    { label: copy.nav[3], Icon: FileUser, href: "/curriculo", isRoute: true },
+    { label: copy.nav[4], Icon: FlaskConical, href: "/criacoes", isRoute: true },
   ];
+
+  // Shown in the header on wide screens and inside the menu on phones.
+  const preferences = (
+    <>
+      <button className="icon-button" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label={copy.header.theme}>
+        {theme === "dark" ? <Sun /> : <Moon />}
+      </button>
+      <button className="icon-button" onClick={() => setContrast(!contrast)} aria-pressed={contrast} aria-label={copy.header.contrast}>
+        <Contrast />
+      </button>
+      <button
+        className="language-toggle"
+        onClick={() => setLanguage(isPt ? "en" : "pt")}
+        aria-label={copy.header.language}
+        title={copy.header.language}
+      >
+        <span className={isPt ? "active" : ""}>PT</span>
+        <span aria-hidden="true">/</span>
+        <span className={!isPt ? "active" : ""}>EN</span>
+      </button>
+      <button
+        className="icon-button text-size-button"
+        onClick={() => setFontSize((current) => Math.max(0, current - 1))}
+        disabled={fontSize === 0}
+        aria-label={copy.header.decreaseText}
+        title={copy.header.decreaseText}
+      >
+        -T
+      </button>
+      <button
+        className="icon-button text-size-button"
+        onClick={() => setFontSize((current) => Math.min(3, current + 1))}
+        disabled={fontSize === 3}
+        aria-label={copy.header.increaseText}
+        title={copy.header.increaseText}
+      >
+        +T
+      </button>
+    </>
+  );
 
   return (
     <div className="site-shell">
-      <header className="site-header">
+      <header className="site-header world-split">
         <div className="site-header-inner">
-          <a className="brand" href="#top" aria-label={copy.header.brandAria}>
-            <span className="brand-mark">GS</span>
-            <span>
-              <strong>Gustavo Simas</strong>
-              <small>{copy.brandTagline}</small>
-            </span>
+          <a className="brand" href="#top" aria-label={copy.header.brandAria} data-name="Gustavo Simas">
+            Gustavo Simas
           </a>
-          <nav className="desktop-nav" aria-label={copy.header.navAria}>
-            {navigation.map(({ label, href, isRoute }) =>
-              isRoute ? (
-                <a
-                  key={href}
-                  href={href}
-                  className="nav-highlight"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    navigate(href);
-                  }}
-                >
-                  {label}
-                </a>
-              ) : (
-                <a key={href} href={href}>
-                  {label}
-                </a>
-              ),
-            )}
-          </nav>
-          <div className="header-actions" aria-label={copy.header.preferencesAria}>
-            <button className="icon-button" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label={copy.header.theme}>
-              {theme === "dark" ? <Sun /> : <Moon />}
-            </button>
-            <button className="icon-button" onClick={() => setContrast(!contrast)} aria-pressed={contrast} aria-label={copy.header.contrast}>
-              <Contrast />
-            </button>
-            <button
-              className="language-toggle"
-              onClick={() => setLanguage(isPt ? "en" : "pt")}
-              aria-label={copy.header.language}
-              title={copy.header.language}
-            >
-              <span className={isPt ? "active" : ""}>PT</span>
-              <span aria-hidden="true">/</span>
-              <span className={!isPt ? "active" : ""}>EN</span>
-            </button>
-            <button
-              className="icon-button text-size-button"
-              onClick={() => setFontSize((current) => Math.max(0, current - 1))}
-              disabled={fontSize === 0}
-              aria-label={copy.header.decreaseText}
-              title={copy.header.decreaseText}
-            >
-              -T
-            </button>
-            <button
-              className="icon-button text-size-button"
-              onClick={() => setFontSize((current) => Math.min(3, current + 1))}
-              disabled={fontSize === 3}
-              aria-label={copy.header.increaseText}
-              title={copy.header.increaseText}
-            >
-              +T
-            </button>
+          <div className="header-actions" role="group" aria-label={copy.header.preferencesAria}>
+            {preferences}
             <button
               className="icon-button mobile-menu-button"
               onClick={() => setMenu(!menu)}
@@ -333,10 +281,32 @@ function Portfolio({
               {menu ? <X /> : <Menu />}
             </button>
           </div>
+          <nav className="desktop-nav" aria-label={copy.header.navAria}>
+            {navigation.map(({ label, Icon, href, isRoute }) =>
+              isRoute ? (
+                <a
+                  key={href}
+                  href={href}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigate(href);
+                  }}
+                >
+                  <Icon size={17} />
+                  {label}
+                </a>
+              ) : (
+                <a key={href} href={href}>
+                  <Icon size={17} />
+                  {label}
+                </a>
+              ),
+            )}
+          </nav>
           <AnimatePresence>
             {menu && (
               <m.nav id="mobile-nav" className="mobile-nav" aria-label={copy.header.navAria} initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}>
-                {navigation.map(({ label, href, isRoute }) => (
+                {navigation.map(({ label, Icon, href, isRoute }) => (
                   <a
                     key={href}
                     href={href}
@@ -348,10 +318,14 @@ function Portfolio({
                       }
                     }}
                   >
+                    <Icon size={17} />
                     {label}
                     <ArrowUpRight size={14} />
                   </a>
                 ))}
+                <div className="header-actions" role="group" aria-label={copy.header.preferencesAria}>
+                  {preferences}
+                </div>
               </m.nav>
             )}
           </AnimatePresence>
@@ -360,42 +334,43 @@ function Portfolio({
 
       <main id="top">
         {/* HERO SECTION */}
-        <section className="hero section-wrap">
-          <div className="hero-copy">
-            <p className="eyebrow">
-              <span className="signal" /> {copy.hero.location}
-            </p>
-            <m.h1 initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.75 }}>
-              {copy.hero.line1}
-              <br />
-              <em>{copy.hero.emphasis}</em>
-              <br />
-              {copy.hero.line3}
-            </m.h1>
+        <section className="hero world-split">
+          <h1>
+            <span className="hero-line-art">{copy.hero.line1} </span>
+            <span className="hero-line-science">{copy.hero.emphasis} </span>
+            <span className="hero-line-strip">{copy.hero.line3}</span>
+          </h1>
+          <div className="hero-art">
+            <div className="collage is-art" aria-hidden="true">
+              <img className="cutout cut-notes" src={cutout("notas")} alt="" />
+              <img className="cutout cut-ear" src={cutout("orelha")} alt="" />
+              <img className="cutout cut-book" src={cutout("livro")} alt="" />
+            </div>
             <p className="hero-lede">{copy.hero.lede}</p>
             <div className="hero-actions">
               <a className="button primary" href="#trabalhos">
-                {copy.hero.explore} <ArrowDown size={16} />
+                {copy.hero.explore}
               </a>
-              <button
-                className="button ghost"
-                onClick={() => navigate("/curriculo")}
-              >
-                {copy.hero.cv} <ArrowUpRight size={16} />
+              <button className="button ghost" onClick={() => navigate("/curriculo")}>
+                {copy.hero.cv}
               </button>
             </div>
           </div>
-          <Atlas copy={copy.atlas} />
-          <div className="hero-index">
-            {copy.hero.index.map((item, index) => (
-              <span key={item}>{String(index + 1).padStart(2, "0")} — {item}</span>
-            ))}
+          <div className="hero-science" aria-hidden="true">
+            <div className="collage is-science">
+              <img className="cutout cut-chart" src={cutout("grafico")} alt="" />
+              <img className="cutout cut-computer" src={cutout("computador")} alt="" />
+            </div>
+          </div>
+          <div className="hero-eye cutout" aria-hidden="true">
+            <img src={cutout("olho")} alt="" />
+            <img src={cutout("olho")} alt="" />
           </div>
         </section>
 
         {/* MANIFESTO SECTION */}
         <section id="manifesto" className="manifesto section-wrap section-spacing">
-          <SectionMarker number="01" label={copy.manifesto.label} />
+          <SectionMarker label={copy.manifesto.label} />
           <div className="manifesto-grid">
             <blockquote>
               {copy.manifesto.before}<em>{copy.manifesto.emphasis}</em>.
@@ -414,7 +389,7 @@ function Portfolio({
         <section id="eixos" className="section-wrap section-spacing">
           <div className="section-heading">
             <div>
-              <SectionMarker number="02" label={copy.axes.label} />
+              <SectionMarker label={copy.axes.label} />
               <h2>
                 {copy.axes.title1}
                 <br />
@@ -423,40 +398,20 @@ function Portfolio({
             </div>
             <p>{copy.axes.subtitle}</p>
           </div>
-          <div className="axis-grid">
-            <AxisCard
-              number="01"
-              icon={<Search />}
-              title={copy.axes.cards[0].title}
-              description={copy.axes.cards[0].description}
-              tags={copy.axes.cards[0].tags}
-            />
-            <AxisCard
-              number="02"
-              icon={<BrainCircuit />}
-              title={copy.axes.cards[1].title}
-              description={copy.axes.cards[1].description}
-              tags={copy.axes.cards[1].tags}
-            />
-            <AxisCard
-              number="03"
-              icon={<Sparkles />}
-              title={copy.axes.cards[2].title}
-              description={copy.axes.cards[2].description}
-              tags={copy.axes.cards[2].tags}
-            />
+          <div className="axis-grid" onPointerMove={followLight}>
+            {copy.axes.cards.map((card, index) => (
+              <AxisCard key={card.title} image={AXIS_CUTOUTS[index]} art={index === 2} {...card} />
+            ))}
           </div>
         </section>
 
         {/* PORTFOLIO / TRABALHOS */}
         <section id="trabalhos" className="works-section section-spacing">
           <div className="section-wrap">
-            <div className="section-heading compact">
+            <div className="section-heading">
               <div>
-                <SectionMarker number="03" label={copy.portfolio.label} />
                 <h2>
-                  {copy.portfolio.title1}
-                  <br />
+                  {copy.portfolio.title1}{" "}
                   <em>{copy.portfolio.title2}</em>
                 </h2>
               </div>
@@ -553,7 +508,7 @@ function Portfolio({
 
         {/* MÚSICA & ÁUDIO SECTION */}
         <section id="musica" className="section-wrap section-spacing">
-          <div className="sound-card">
+          <div className="sound-card world-art framed">
             <div className="sound-wave" aria-hidden="true">
               {Array.from({ length: 54 }, (_, i) => (
                 <span key={i} style={{ height: `${18 + ((i * 37) % 88)}%` }} />
@@ -602,7 +557,7 @@ function Portfolio({
         <section id="trajetoria" className="section-wrap section-spacing">
           <div className="section-heading">
             <div>
-              <SectionMarker number="05" label={copy.trajectory.label} />
+              <SectionMarker label={copy.trajectory.label} />
               <h2>
                 {copy.trajectory.title1}
                 <br />
@@ -633,10 +588,10 @@ function Portfolio({
         </section>
 
         {/* PESQUISA E PUBLICAÇÃO (CONHECER EM RELAÇÃO) */}
-        <section id="publicacoes" className="research-section section-spacing">
+        <section id="publicacoes" className="research-section world-science section-spacing">
           <div className="section-wrap research-grid">
             <div className="research-intro">
-              <SectionMarker number="06" label={copy.research.label} />
+              <SectionMarker label={copy.research.label} />
               <h2>
                 {copy.research.title1}
                 <br />
@@ -685,7 +640,7 @@ function Portfolio({
         <section className="section-wrap section-spacing">
           <div className="section-heading compact">
             <div>
-              <SectionMarker number="07" label={copy.capabilities.label} />
+              <SectionMarker label={copy.capabilities.label} />
               <h2>
                 {copy.capabilities.title1}
                 <br />
@@ -693,11 +648,11 @@ function Portfolio({
               </h2>
             </div>
           </div>
-          <div className="capability-grid">
+          <div className="capability-grid" onPointerMove={followLight}>
             {copy.capabilities.cards.map((card, index) => (
               <Capability
                 key={card.title}
-                number={String(index + 1).padStart(2, "0")}
+                art={index === 2}
                 title={card.title}
                 items={card.items}
               />
@@ -706,11 +661,9 @@ function Portfolio({
         </section>
 
         {/* CONTATO */}
-        <section id="contato" className="contact-section section-wrap section-spacing">
-          <div className="contact-card">
-            <span className="contact-kicker">
-              <span className="signal" /> {copy.contact.kicker}
-            </span>
+        <section id="contato" className="contact-section world-split">
+          <div className="contact-art">
+            <span className="contact-kicker">{copy.contact.kicker}</span>
             <h2>
               {copy.contact.title1}
               <br />
@@ -718,10 +671,12 @@ function Portfolio({
               <br />
               {copy.contact.title3}
             </h2>
+          </div>
+          <div className="contact-science">
             <a className="contact-email" href="mailto:contato@gustavosimas.com">
               contato@gustavosimas.com <ArrowUpRight />
             </a>
-            <div className="contact-footer">
+            <div>
               <p>{copy.contact.description}</p>
               <div className="social-links">
                 <a href="https://www.linkedin.com/in/simasgs/" target="_blank" rel="noreferrer">
@@ -750,75 +705,50 @@ function Portfolio({
 
       <footer className="site-footer section-wrap">
         <a className="brand" href="#top">
-          <span className="brand-mark">GS</span>
-          <span>
-            <strong>Gustavo Simas</strong>
-            <small>{copy.footer.location}</small>
-          </span>
+          Gustavo Simas
         </a>
         <p>{copy.footer.text}</p>
-        <a href="#top">
-          {copy.footer.top} <ArrowUpRight size={13} />
-        </a>
       </footer>
     </div>
   );
 }
 
-function Atlas({ copy }: { copy: (typeof portfolioCopy)[Language]["atlas"] }) {
-  return (
-    <m.div className="hero-atlas" initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1 }} aria-label={copy.aria}>
-      <div className="atlas-orbit orbit-a" />
-      <div className="atlas-orbit orbit-b" />
-      <div className="atlas-core">
-        <Network size={34} />
-        <span>{copy.core}</span>
-      </div>
-      <div className="atlas-node node-a">
-        <Search />
-        <span>{copy.nodes[0]}</span>
-      </div>
-      <div className="atlas-node node-b">
-        <BrainCircuit />
-        <span>{copy.nodes[1]}</span>
-      </div>
-      <div className="atlas-node node-c">
-        <Palette />
-        <span>{copy.nodes[2]}</span>
-      </div>
-      <span className="coordinate top">27°35&apos;S</span>
-      <span className="coordinate bottom">48°32&apos;W</span>
-    </m.div>
-  );
+/** Puts the hover light of the card under the pointer (see --light in styles.css). */
+function followLight(event: React.PointerEvent) {
+  const card = (event.target as Element).closest<HTMLElement>(".axis-card, .capability-card");
+  const face = card?.querySelector(".axis-body") ?? card;
+  if (!card || !face) return;
+  const box = face.getBoundingClientRect();
+  card.style.setProperty("--mx", `${event.clientX - box.left}px`);
+  card.style.setProperty("--my", `${event.clientY - box.top}px`);
 }
 
 function AxisCard({
-  number,
-  icon,
+  image,
+  art,
   title,
   description,
   tags,
 }: {
-  number: string;
-  icon: React.ReactNode;
+  image: string;
+  art: boolean;
   title: string;
   description: string;
   tags: readonly string[];
 }) {
   return (
-    <m.article className="axis-card" whileHover={{ y: -8 }}>
-      <div className="axis-top">
-        <span>{number}</span>
-        {icon}
+    <article className="axis-card">
+      <img className="cutout" src={cutout(image)} alt="" loading="lazy" decoding="async" />
+      <div className={`axis-body ${worldClass(art)}`}>
+        <h3>{title}</h3>
+        <p>{description}</p>
+        <div className="tag-list">
+          {tags.map((tag) => (
+            <span key={tag}>{tag}</span>
+          ))}
+        </div>
       </div>
-      <h3>{title}</h3>
-      <p>{description}</p>
-      <div className="tag-list">
-        {tags.map((tag) => (
-          <span key={tag}>{tag}</span>
-        ))}
-      </div>
-    </m.article>
+    </article>
   );
 }
 
@@ -834,7 +764,7 @@ function ProjectCard({ project, language }: { project: Project; language: Langua
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
-      className={`project-card ${project.featured ? "is-featured" : ""}`}
+      className={`project-card ${worldClass(project.art ?? ART_CATEGORIES.includes(project.category))}`}
       href={project.href}
       target="_blank"
       rel="noreferrer"
@@ -851,12 +781,11 @@ function ProjectCard({ project, language }: { project: Project; language: Langua
         <ExternalLink className="project-arrow" />
       </div>
       <div className="project-body">
-        <div>
-          <span>{category}</span>
-          <span>{project.year}</span>
-        </div>
         <h3>{title}</h3>
         <p>{description}</p>
+        <p className="project-meta">
+          {category}, {project.year.toLowerCase()}
+        </p>
       </div>
     </m.a>
   );
@@ -874,10 +803,9 @@ function Timeline({ year, title, text }: { year: string; title: string; text: st
   );
 }
 
-function Capability({ number, title, items }: { number: string; title: string; items: readonly string[] }) {
+function Capability({ art, title, items }: { art: boolean; title: string; items: readonly string[] }) {
   return (
-    <article className="capability-card">
-      <span>{number}</span>
+    <article className={`capability-card ${worldClass(art)}`}>
       <h3>{title}</h3>
       <ul>
         {items.map((item) => (

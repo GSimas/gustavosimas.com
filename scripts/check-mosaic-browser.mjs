@@ -145,11 +145,12 @@ try {
     const readingImage = await canvas.evaluate(e => e.toDataURL());
     await page.waitForTimeout(200);
     assert(await canvas.evaluate(e => e.toDataURL()) === readingImage, 'Reading mode must pause motion');
+    const themeBefore = await page.locator('html').getAttribute('data-theme');
     await page.locator('.cr-toolbar .cv-theme-toggle').click();
-    assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
+    assert.notEqual(await page.locator('html').getAttribute('data-theme'), themeBefore);
     await page.locator('.cr-toolbar .cv-language-toggle').click();
     assert(await page.getByRole('button', { name: 'Read the filling', exact: true }).isVisible());
-    await page.locator('.mosaic-poem').screenshot({ path: `${output}/${engine}-light-en.png` });
+    await page.locator('.mosaic-poem').screenshot({ path: `${output}/${engine}-toggled-en.png` });
 
     // Actual browser backing stores at fractional and high DPR, with web fonts
     // unavailable. Neither zoom nor the physical font floor depends on DPR.

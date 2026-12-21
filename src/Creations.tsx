@@ -55,7 +55,7 @@ export default function Creations({
   language: Language;
   setLanguage: React.Dispatch<React.SetStateAction<Language>>;
 }) {
-  const [theme, setTheme] = useState<"dark" | "light">(() => (localStorage.getItem("theme") as "dark" | "light") || "dark");
+  const [theme, setTheme] = useState<"dark" | "light">(() => (localStorage.getItem("theme") as "dark" | "light") || "light");
   const [active, setActive] = useState<Poem | null>(null);
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(0);
@@ -120,45 +120,47 @@ export default function Creations({
 
   return (
     <main className="cr-page">
-      <nav className="cv-toolbar cr-toolbar">
-        <button className="cv-back-button" onClick={() => navigate("/")}>
-          <ArrowLeft size={16} /> {copy.back}
-        </button>
-        <div className="cv-toolbar-right">
-          <button
-            className="cv-theme-toggle"
-            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-            aria-label={copy.themeAria}
-            title={copy.themeAria}
-          >
-            {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+      <div className="page-top world-split">
+        <nav className="cv-toolbar cr-toolbar">
+          <button className="cv-back-button" onClick={() => navigate("/")}>
+            <ArrowLeft size={16} /> {copy.back}
           </button>
-          <button
-            className="cv-language-toggle"
-            onClick={() => setLanguage(isPt ? "en" : "pt")}
-            aria-label={copy.languageAria}
-            title={copy.languageAria}
-          >
-            <span className={!isPt ? "active" : ""}>EN</span>
-            <span aria-hidden="true">/</span>
-            <span className={isPt ? "active" : ""}>PT</span>
-          </button>
-        </div>
-      </nav>
+          <div className="cv-toolbar-right">
+            <button
+              className="cv-theme-toggle"
+              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+              aria-label={copy.themeAria}
+              title={copy.themeAria}
+            >
+              {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+            </button>
+            <button
+              className="cv-language-toggle"
+              onClick={() => setLanguage(isPt ? "en" : "pt")}
+              aria-label={copy.languageAria}
+              title={copy.languageAria}
+            >
+              <span className={!isPt ? "active" : ""}>EN</span>
+              <span aria-hidden="true">/</span>
+              <span className={isPt ? "active" : ""}>PT</span>
+            </button>
+          </div>
+        </nav>
 
-      <header className="cr-header">
-        <p className="eyebrow">
-          <span className="signal" /> {copy.kicker}
-        </p>
-        <m.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
-          {copy.title}
-        </m.h1>
-        <p className="cr-lede">{copy.lede}</p>
-      </header>
+        <header className="cr-header">
+          <p className="eyebrow">
+  {copy.kicker}
+          </p>
+          <m.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
+            {copy.title}
+          </m.h1>
+          <p className="cr-lede">{copy.lede}</p>
+        </header>
+      </div>
 
       {/* POEMAS INTERATIVOS */}
       <section className="cr-section">
-        <SectionMarker number={copy.interactive.number} label={copy.interactive.label} />
+        <SectionMarker label={copy.interactive.label} />
         <div className="cr-section-head">
           <h2>
             {copy.interactive.title1}
@@ -208,7 +210,7 @@ export default function Creations({
 
       {/* POEMAS VISUAIS */}
       <section className="cr-section">
-        <SectionMarker number={copy.poems.number} label={copy.poems.label} />
+        <SectionMarker label={copy.poems.label} />
         <div className="cr-section-head">
           <h2>
             {copy.poems.title1}
@@ -298,7 +300,7 @@ export default function Creations({
 
       {/* EXPERIMENTOS E LABORATÓRIOS */}
       <section className="cr-section">
-        <SectionMarker number={copy.experiments.number} label={copy.experiments.label} />
+        <SectionMarker label={copy.experiments.label} />
         <div className="cr-section-head">
           <h2>
             {copy.experiments.title1}
@@ -335,7 +337,7 @@ export default function Creations({
 
       {/* RECICLOPÉDIA CONCRETA */}
       <section className="cr-section">
-        <SectionMarker number={copy.zine.number} label={copy.zine.label} />
+        <SectionMarker label={copy.zine.label} />
         <div className="cr-zine">
           <div className="cr-zine-cover">
             <img src="/assets/poemas/reciclopedia-concreta.jpg" alt={copy.zine.alt} loading="lazy" />

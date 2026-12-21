@@ -1,8 +1,3 @@
-export function SectionMarker({ number, label }: { number: string; label: string }) {
-  return (
-    <div className="section-marker">
-      <span>{number}</span>
-      <span>{label}</span>
-    </div>
-  );
+export function SectionMarker({ label }: { label: string }) {
+  return <p className="section-marker">{label}</p>;
 }

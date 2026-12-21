@@ -242,7 +242,6 @@ export const creationsCopy = {
     title: "Criações",
     lede: "O que não cabe exatamente no currículo. Experimentos, poemas visuais, brinquedos computacionais e ideias que existem porque eu quis ver como ficariam. Uma pesquisa contínua das possibilidades de expressão em diferentes mídias.",
     poems: {
-      number: "02",
       label: "Poemas visuais animados",
       title1: "A palavra",
       title2: "como matéria.",
@@ -268,7 +267,6 @@ export const creationsCopy = {
       pagerAria: "Paginação da galeria de poemas",
     },
     interactive: {
-      number: "01",
       label: "Poemas interativos",
       title1: "Cinco poemas",
       title2: "que respondem.",
@@ -327,7 +325,6 @@ export const creationsCopy = {
       touchAria: "Canvas com a frase não toque é arte em letras luminosas que mudam de cor e fogem do cursor do mouse",
     },
     experiments: {
-      number: "03",
       label: "Experimentos e laboratórios",
       title1: "Experimentos de",
       title2: "vida artificial",
@@ -337,7 +334,6 @@ export const creationsCopy = {
       openText: "Este espaço continua sendo escrito. Novos experimentos entram aqui conforme saem do papel.",
     },
     zine: {
-      number: "04",
       label: "Publicação experimental",
       title: "Reciclopédia Concreta",
       text: "Um caderno de poesia visual reunindo peças tipográficas em página fixa, uma versão impressa de investigação similar a que aqui se move.",
@@ -354,7 +350,6 @@ export const creationsCopy = {
     title: "Creations",
     lede: "What doesn't quite fit in a CV. Experiments, visual poems, computational toys and ideas that exist because I wanted to see how they would turn out. A continuous investigation into the possibilities of expression across different media.",
     poems: {
-      number: "02",
       label: "Animated visual poems",
       title1: "The word",
       title2: "as matter.",
@@ -380,7 +375,6 @@ export const creationsCopy = {
       pagerAria: "Poem gallery pagination",
     },
     interactive: {
-      number: "01",
       label: "Interactive poems",
       title1: "Five poems",
       title2: "that answer back.",
@@ -439,7 +433,6 @@ export const creationsCopy = {
       touchAria: "Canvas with the phrase não toque é arte in luminous letters that shift colour and flee from the mouse cursor",
     },
     experiments: {
-      number: "03",
       label: "Experiments and labs",
       title1: "Experiments in",
       title2: "artificial life",
@@ -449,7 +442,6 @@ export const creationsCopy = {
       openText: "This space is still being written. New experiments land here as they leave the drawing board.",
     },
     zine: {
-      number: "04",
       label: "Experimental publication",
       title: "Reciclopédia Concreta",
       text: "A visual poetry notebook gathering typographic pieces on the fixed page, a printed version of an investigation similar to the one that moves here.",

@@ -3,8 +3,8 @@
   "short_name": "Gustavo Simas",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#090d0a",
-  "theme_color": "#a8e935",
+  "background_color": "#f4f3ee",
+  "theme_color": "#7410d8",
   "lang": "pt-BR",
   "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
 }

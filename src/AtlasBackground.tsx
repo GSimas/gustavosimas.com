@@ -43,7 +43,7 @@ export function AtlasBackground() {
       const token = (name: string) => style.getPropertyValue(name).trim();
       palette = {
         line: token("--line-strong"),
-        accents: [token("--green"), token("--cyan"), token("--violet")],
+        accents: [token("--accent"), token("--cyan"), token("--violet")],
         ink: token("--faint"),
         // High contrast asks for a plain ground; the texture would fight it.
         hidden: document.documentElement.classList.contains("high-contrast"),

@@ -43,6 +43,7 @@ Importe o repositório na Netlify e publique. A regra de redirecionamento para S
 - `src/App.tsx`: conteúdo, componentes e interações;
 - `src/styles.css`: identidade visual, responsividade, acessibilidade e impressão;
 - `public/assets`: fotografias e imagens do portfólio;
+- `public/assets/rasgo`: a página rasgada e os recortes da colagem (da guma.digital, em domínio público/CC0; do Wikimedia Commons vêm o gráfico de William Playfair, 1786, domínio público, e o microscópio, foto CC0 de Acagastya);
 - `public`: favicon, manifesto, robots, sitemap e redirecionamentos.
 
 ## Poema interativo: legibilidade

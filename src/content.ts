@@ -8,12 +8,13 @@ export type Language = "pt" | "en";
 export interface Project {
   title: string;
   category: Category;
+  /** Side of the torn page, when the category alone would put it on the other one. */
+  art?: boolean;
   year: string;
   description: string;
   href: string;
   visual: string;
   image?: string;
-  featured?: boolean;
 }
 
 export interface Post {
@@ -26,15 +27,36 @@ export interface Post {
 
 export const projects: Project[] = [
   {
+    title: "Scientata",
+    category: "Tecnologia",
+    year: "2026",
+    description:
+      "Ecossistema para pesquisa científica que reúne ferramentas, narrativas digitais interativas, conteúdo e consultoria.",
+    href: "https://scientata.com/",
+    visual: "scientata",
+    image: "/assets/scientata-cover.svg",
+  },
+  {
+    title: "Guma",
+    category: "Tecnologia",
+    art: true,
+    year: "2026",
+    description:
+      "Produtora de obras criativas para jogar, ouvir e usar: apps, jogos, audiolivros, literatura e música, em projetos que nascem de colagens de texto, som, imagem e código.",
+    href: "https://guma.digital/",
+    visual: "guma",
+    image: "/assets/guma-cover.svg",
+  },
+  {
     title: "Tecnogonia: criando tecnologias que nos criam",
     category: "Literatura",
+    art: false,
     year: "2025",
     description:
       "Ensaio sobre as tecnologias que criamos — e que, silenciosamente, também nos criam. Publicado pela Editora Caravana.",
     href: "https://tecnogonia.gustavosimas.com",
     visual: "tecnogonia",
     image: "/assets/tecnogonia.jpeg",
-    featured: true,
   },
   {
     title: "E o que eu faço com isso?",
@@ -45,7 +67,6 @@ export const projects: Project[] = [
     href: "https://eoqueeufacocomisso.gustavosimas.com",
     visual: "poesia",
     image: "/assets/eoqueeufacocomisso.jpg",
-    featured: true,
   },
   {
     title: "ECO-CAOS",
@@ -148,16 +169,6 @@ export const projects: Project[] = [
     image: "/assets/mensagem-audiolivro.jpg",
   },
   {
-    title: "Scientata",
-    category: "Tecnologia",
-    year: "2026",
-    description:
-      "Ecossistema para pesquisa científica que reúne ferramentas, narrativas digitais interativas, conteúdo e consultoria.",
-    href: "https://scientata.com/",
-    visual: "scientata",
-    image: "/assets/scientata-cover.svg",
-  },
-  {
     title: "Simetrics",
     category: "Tecnologia",
     year: "2026",
@@ -186,6 +197,16 @@ export const projects: Project[] = [
     href: "https://tokenlab.scientata.com/",
     visual: "tokenlab",
     image: "/assets/tokenlab-cover.svg",
+  },
+  {
+    title: "OnePDF",
+    category: "Tecnologia",
+    year: "2026",
+    description:
+      "Kit com 26 ferramentas para juntar, organizar, converter, editar, assinar e proteger PDFs. Tudo roda no navegador, sem conta e sem enviar arquivos.",
+    href: "https://onepdf.scientata.com/",
+    visual: "onepdf",
+    image: "/assets/onepdf-cover.svg",
   },
   {
     title: "RAPI 2025",
@@ -236,6 +257,26 @@ export const projects: Project[] = [
     href: "https://colorima.gustavosimas.com/",
     visual: "colorima",
     image: "/assets/colorima-cover.svg",
+  },
+  {
+    title: "Tetris2048",
+    category: "Jogos",
+    year: "2026",
+    description:
+      "Quebra-cabeça que cruza Tetris e 2048: empilhe potências de dois, funda blocos iguais e complete uma linha para transformá-la em um único superbloco. Três modos — Arcade, Rush contra o relógio e Zen, sem pressa.",
+    href: "https://tetris2048.guma.digital/",
+    visual: "tetris2048",
+    image: "/assets/tetris2048-cover.svg",
+  },
+  {
+    title: "2048Crush",
+    category: "Jogos",
+    year: "2026",
+    description:
+      "Match-3 com alma de 2048: troque blocos vizinhos e combine três ou mais iguais para dobrar o valor. Três modos — fases com objetivos, Zen infinito e o clássico até o 2048.",
+    href: "https://2048crush.guma.digital/",
+    visual: "2048crush",
+    image: "/assets/2048crush-cover.svg",
   },
   {
     title: "LIFE∞ — Infinite Life Lab",
@@ -302,9 +343,21 @@ export const projectTranslationsEn: Record<string, { title: string; description:
     title: "Scientata",
     description: "An ecosystem for scientific research bringing together tools, interactive digital narratives, content and consultancy.",
   },
+  Guma: {
+    title: "Guma",
+    description: "A production house for creative works to play, listen to and use: apps, games, audiobooks, literature and music, in projects born from collages of text, sound, image and code.",
+  },
   Simetrics: {
     title: "Simetrics",
     description: "A bibliometric and scientometric intelligence platform that turns up to 10,000 documents into indicators, knowledge networks and thematic maps — processed locally in the browser. Includes systematized reviews, with PDFs for each study and evidence linked to passages and pages for human verification.",
+  },
+  Tetris2048: {
+    title: "Tetris2048",
+    description: "A puzzle that crosses Tetris with 2048: stack powers of two, merge matching blocks and complete a line to turn it into a single super-block. Three modes — Arcade, Rush against the clock, and Zen, with no hurry.",
+  },
+  "2048Crush": {
+    title: "2048Crush",
+    description: "A match-3 with the soul of 2048: swap neighbouring blocks and match three or more to double their value. Three modes — stages with goals, endless Zen, and the classic run to 2048.",
   },
   "LIFE∞ — Infinite Life Lab": {
     title: "LIFE∞ — Infinite Life Lab",
@@ -317,6 +370,10 @@ export const projectTranslationsEn: Record<string, { title: string; description:
   TokenLab: {
     title: "TokenLab",
     description: "A local analyzer for counting tokens, simulating chunking strategies and estimating load, overlap and requests before indexing knowledge bases in RAG pipelines.",
+  },
+  OnePDF: {
+    title: "OnePDF",
+    description: "A kit of 26 tools to merge, organize, convert, edit, sign and protect PDFs. Everything runs in the browser, with no account and no file uploads.",
   },
   "RAPI 2025": {
     title: "RAPI 2025",
@@ -403,7 +460,6 @@ export const highlightPublications = [
 ];
 export const portfolioCopy = {
   pt: {
-    brandTagline: "Conhecimento · tecnologia · imaginação",
     nav: ["Manifesto", "Portfólio", "Trajetória", "Currículo", "Criações"],
     header: {
       brandAria: "Gustavo Simas — início",
@@ -418,21 +474,19 @@ export const portfolioCopy = {
       language: "Mudar idioma para inglês",
     },
     hero: {
-      location: "Florianópolis · Brasil · 2026",
       line1: "Entre Arte",
       emphasis: "e Ciência,",
       line3: "criando inovações",
       lede: "Engenheiro do conhecimento, pesquisador, escritor e artista. Minha prática atravessa inovação, ecologia do conhecimento, inteligência artificial, literatura e audiovisual.",
       explore: "Explorar trabalhos",
       cv: "Currículo completo",
-      index: ["Investigar", "Sistematizar", "Criar"],
     },
     manifesto: {
       label: "Manifesto",
       before: "Ciência e arte como modos de formular perguntas, revelar relações e ",
       emphasis: "disputar o que o mundo pode ser",
       first: "Meu trabalho parte de uma pergunta persistente: como as tecnologias, os conhecimentos e as culturas se transformam mutuamente?",
-      second: "Minha prática atravessa ecossistemas de inovação, ecologia do conhecimento, inteligência artificial, literatura e audiovisual. Transito entre pesquisa e criação porque algumas ideias pedem modelos conceituais; outras, poemas. Algumas se tornam sistemas e métodos, outras músicas, livros ou experiências sonoras.",
+      second: "Minha prática atravessa ecossistemas de inovação, ecologia do conhecimento, inteligência artificial, literatura e audiovisual. Transito entre pesquisa e criação porque algumas ideias pedem modelos conceituais; outras, poemas. Algumas se tornam sistemas e métodos, outras músicas, livros ou experiências audiovisuais.",
       link: "Ver os três eixos",
     },
     axes: {
@@ -447,9 +501,8 @@ export const portfolioCopy = {
       ],
     },
     portfolio: {
-      label: "Portfólio de projetos",
-      title1: "Portfólio de",
-      title2: "projetos.",
+        title1: "Portfólio",
+      title2: "de projetos",
       subtitle: "Alguns livros, pesquisas, plataformas, álbuns e experimentos conectados pelas perguntas que os originaram.",
       filterAria: "Filtrar trabalhos",
       searchPlaceholder: "Pesquisar projetos, tecnologias ou termos...",
@@ -462,7 +515,6 @@ export const portfolioCopy = {
       pagerAria: "Paginação do portfólio",
     },
     posts: {
-      label: "Blog",
       title1: "Posts",
       title2: "recentes.",
       subtitle: "Os cinco textos mais recentes do meu blog no Medium.",
@@ -510,11 +562,9 @@ export const portfolioCopy = {
       ],
     },
     contact: { kicker: "Disponível para projetos, pesquisa e colaboração", title1: "Vamos imaginar", title2: "alguma coisa", title3: "juntos?", description: "Conhecimento, tecnologia e arte para pensar o presente e inventar futuros." },
-    footer: { location: "Florianópolis · Brasil", text: "© 2026 · Conhecimento · tecnologia · imaginação", top: "Voltar ao topo" },
-    atlas: { aria: "Atlas dos três eixos", core: "Conhecimento", nodes: ["Investigar", "Sistematizar", "Criar"] },
+    footer: { text: "© 2026 · Conhecimento · tecnologia · imaginação" },
   },
   en: {
-    brandTagline: "Knowledge · technology · imagination",
     nav: ["Manifesto", "Portfolio", "Journey", "CV", "Creations"],
     header: {
       brandAria: "Gustavo Simas — home",
@@ -529,21 +579,19 @@ export const portfolioCopy = {
       language: "Mudar idioma para português",
     },
     hero: {
-      location: "Florianópolis · Brazil · 2026",
       line1: "Between Art",
       emphasis: "and Science,",
       line3: "creating innovations",
       lede: "Knowledge engineer, researcher, writer and artist. My practice spans innovation, knowledge ecology, artificial intelligence, literature and audiovisual media.",
       explore: "Explore projects",
       cv: "Full CV",
-      index: ["Investigate", "Systematize", "Create"],
     },
     manifesto: {
       label: "Manifesto",
       before: "Science and art as ways to formulate questions, reveal relationships and ",
       emphasis: "contest what the world can become",
       first: "My work begins with a persistent question: how do technologies, knowledge and cultures transform one another?",
-      second: "My practice spans innovation ecosystems, knowledge ecology, artificial intelligence, literature and audiovisual media. I move between research and creation because some ideas call for conceptual models; others, poems. Some become systems and methods, others music, books or sonic experiences.",
+      second: "My practice spans innovation ecosystems, knowledge ecology, artificial intelligence, literature and audiovisual media. I move between research and creation because some ideas call for conceptual models; others, poems. Some become systems and methods, others music, books or audiovisual experiences.",
       link: "See the three axes",
     },
     axes: {
@@ -558,7 +606,6 @@ export const portfolioCopy = {
       ],
     },
     portfolio: {
-      label: "Project portfolio",
       title1: "Project",
       title2: "portfolio.",
       subtitle: "Books, research, platforms, albums and experiments connected by the questions that originated them.",
@@ -573,7 +620,6 @@ export const portfolioCopy = {
       pagerAria: "Portfolio pagination",
     },
     posts: {
-      label: "Blog",
       title1: "Recent",
       title2: "posts.",
       subtitle: "The five latest pieces from my blog on Medium, written in Portuguese.",
@@ -616,7 +662,6 @@ export const portfolioCopy = {
       ],
     },
     contact: { kicker: "Available for projects, research and collaboration", title1: "Shall we imagine", title2: "something", title3: "together?", description: "Knowledge, technology and art to think through the present and invent futures." },
-    footer: { location: "Florianópolis · Brazil", text: "© 2026 · Knowledge · technology · imagination", top: "Back to top" },
-    atlas: { aria: "Atlas of the three axes", core: "Knowledge", nodes: ["Investigate", "Systematize", "Create"] },
+    footer: { text: "© 2026 · Knowledge · technology · imagination" },
   },
 } as const;

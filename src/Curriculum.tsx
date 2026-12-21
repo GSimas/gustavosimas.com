@@ -134,7 +134,7 @@ export default function Curriculum({
   const [activeTab, setActiveTab] = useState<CvTab>("tudo");
   const [searchQuery, setSearchQuery] = useState("");
   const [pubFilter, setPubFilter] = useState<string>("Todos");
-  const [theme, setTheme] = useState<"dark" | "light">(() => (localStorage.getItem("theme") as "dark" | "light") || "dark");
+  const [theme, setTheme] = useState<"dark" | "light">(() => (localStorage.getItem("theme") as "dark" | "light") || "light");
   const isPt = language === "pt";
   const data = isPt ? cvData : cvDataEn;
   const copy = cvCopy[language];
@@ -158,40 +158,42 @@ export default function Curriculum({
 
   return (
     <main className="cv-page" data-theme={theme}>
-      <nav className="cv-toolbar">
-        <button className="cv-back-button" onClick={() => navigate("/")}>
-          <ArrowLeft size={16} /> {copy.back}
-        </button>
-        <div className="cv-toolbar-right">
-          <button
-            className="cv-theme-toggle"
-            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-            aria-label={copy.themeAria}
-            title={copy.themeAria}
-          >
-            {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+      <div className="page-top world-split">
+        <nav className="cv-toolbar">
+          <button className="cv-back-button" onClick={() => navigate("/")}>
+            <ArrowLeft size={16} /> {copy.back}
           </button>
-          <button
-            className="cv-language-toggle"
-            onClick={() => setLanguage(isPt ? "en" : "pt")}
-            aria-label={copy.languageAria}
-            title={copy.languageAria}
-          >
-            <span className={!isPt ? "active" : ""}>EN</span>
-            <span aria-hidden="true">/</span>
-            <span className={isPt ? "active" : ""}>PT</span>
-          </button>
-          <a className="cv-link-button" href={data.profile.lattesUrl} target="_blank" rel="noreferrer">
-            <Library size={14} /> {copy.lattes}
-          </a>
-          <a className="cv-link-button" href={data.profile.orcidUrl} target="_blank" rel="noreferrer">
-            <Globe size={14} /> ORCID
-          </a>
-          <button className="cv-print-button" onClick={() => window.print()}>
-            <Download size={16} /> {copy.print}
-          </button>
-        </div>
-      </nav>
+          <div className="cv-toolbar-right">
+            <button
+              className="cv-theme-toggle"
+              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+              aria-label={copy.themeAria}
+              title={copy.themeAria}
+            >
+              {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+            </button>
+            <button
+              className="cv-language-toggle"
+              onClick={() => setLanguage(isPt ? "en" : "pt")}
+              aria-label={copy.languageAria}
+              title={copy.languageAria}
+            >
+              <span className={!isPt ? "active" : ""}>EN</span>
+              <span aria-hidden="true">/</span>
+              <span className={isPt ? "active" : ""}>PT</span>
+            </button>
+            <a className="cv-link-button" href={data.profile.lattesUrl} target="_blank" rel="noreferrer">
+              <Library size={14} /> {copy.lattes}
+            </a>
+            <a className="cv-link-button" href={data.profile.orcidUrl} target="_blank" rel="noreferrer">
+              <Globe size={14} /> ORCID
+            </a>
+            <button className="cv-print-button" onClick={() => window.print()}>
+              <Download size={16} /> {copy.print}
+            </button>
+          </div>
+        </nav>
+      </div>
 
       <article className="cv-document">
         {/* HEADER */}

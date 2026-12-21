@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Capa autoral do Tetris2048</title>
+  <desc id="desc">Blocos numerados com potências de dois empilhados, uma peça caindo e uma linha fundida em superbloco.</desc>
+  <rect width="1200" height="760" fill="#f3eee6"/>
+  <g font-family="Arial Black, Arial, sans-serif" font-weight="900" fill="#151515">
+    <text x="66" y="150" font-size="88" letter-spacing="-2">TETRIS</text>
+    <text x="446" y="146" font-size="70" fill="#777">×</text>
+    <rect x="536" y="78" width="280" height="98" fill="#151515"/><rect x="524" y="66" width="280" height="98" fill="#f9d55b" stroke="#151515" stroke-width="7"/>
+    <text x="664" y="145" font-size="82" text-anchor="middle">2048</text>
+  </g>
+  <text x="70" y="226" font-family="Arial, sans-serif" font-size="25" fill="#555">Complete uma linha e ela vira um superbloco.</text>
+  <g font-family="Arial Black, Arial, sans-serif" font-weight="900" text-anchor="middle">
+    <rect x="872" y="58" width="88" height="88" rx="4" fill="#ef5a33" stroke="#151515" stroke-width="6"/><text x="916" y="115" font-size="38" fill="#fff">16</text>
+    <rect x="964" y="58" width="88" height="88" rx="4" fill="#ef5a33" stroke="#151515" stroke-width="6"/><text x="1008" y="115" font-size="38" fill="#fff">16</text>
+    <rect x="964" y="150" width="88" height="88" rx="4" fill="#ef5a33" stroke="#151515" stroke-width="6"/><text x="1008" y="207" font-size="38" fill="#fff">16</text>
+    <rect x="1056" y="150" width="88" height="88" rx="4" fill="#ef5a33" stroke="#151515" stroke-width="6"/><text x="1100" y="207" font-size="38" fill="#fff">16</text>
+    <rect x="150" y="280" width="88" height="88" rx="4" fill="#f59b42" stroke="#151515" stroke-width="6"/><text x="194" y="337" font-size="38" fill="#151515">8</text>
+    <rect x="150" y="372" width="88" height="88" rx="4" fill="#f59b42" stroke="#151515" stroke-width="6"/><text x="194" y="429" font-size="38" fill="#151515">8</text>
+    <rect x="242" y="372" width="88" height="88" rx="4" fill="#f59b42" stroke="#151515" stroke-width="6"/><text x="286" y="429" font-size="38" fill="#151515">8</text>
+    <rect x="334" y="372" width="88" height="88" rx="4" fill="#f59b42" stroke="#151515" stroke-width="6"/><text x="378" y="429" font-size="38" fill="#151515">8</text>
+    <rect x="50" y="660" width="88" height="88" rx="4" fill="#fff" stroke="#151515" stroke-width="6"/><text x="94" y="717" font-size="38" fill="#151515">2</text>
+    <rect x="142" y="660" width="88" height="88" rx="4" fill="#f9d55b" stroke="#151515" stroke-width="6"/><text x="186" y="717" font-size="38" fill="#151515">4</text>
+    <rect x="234" y="660" width="88" height="88" rx="4" fill="#f59b42" stroke="#151515" stroke-width="6"/><text x="278" y="717" font-size="38" fill="#151515">8</text>
+    <rect x="418" y="660" width="88" height="88" rx="4" fill="#fff" stroke="#151515" stroke-width="6"/><text x="462" y="717" font-size="38" fill="#151515">2</text>
+    <rect x="510" y="660" width="88" height="88" rx="4" fill="#ef5a33" stroke="#151515" stroke-width="6"/><text x="554" y="717" font-size="38" fill="#fff">16</text>
+    <rect x="602" y="660" width="88" height="88" rx="4" fill="#f9d55b" stroke="#151515" stroke-width="6"/><text x="646" y="717" font-size="38" fill="#151515">4</text>
+    <rect x="786" y="660" width="88" height="88" rx="4" fill="#f59b42" stroke="#151515" stroke-width="6"/><text x="830" y="717" font-size="38" fill="#151515">8</text>
+    <rect x="878" y="660" width="88" height="88" rx="4" fill="#fff" stroke="#151515" stroke-width="6"/><text x="922" y="717" font-size="38" fill="#151515">2</text>
+    <rect x="50" y="568" width="88" height="88" rx="4" fill="#f9d55b" stroke="#151515" stroke-width="6"/><text x="94" y="625" font-size="38" fill="#151515">4</text>
+    <rect x="142" y="568" width="88" height="88" rx="4" fill="#fff" stroke="#151515" stroke-width="6"/><text x="186" y="625" font-size="38" fill="#151515">2</text>
+    <rect x="510" y="568" width="88" height="88" rx="4" fill="#f59b42" stroke="#151515" stroke-width="6"/><text x="554" y="625" font-size="38" fill="#151515">8</text>
+    <rect x="602" y="568" width="88" height="88" rx="4" fill="#fff" stroke="#151515" stroke-width="6"/><text x="646" y="625" font-size="38" fill="#151515">2</text>
+    <rect x="878" y="568" width="88" height="88" rx="4" fill="#f9d55b" stroke="#151515" stroke-width="6"/><text x="922" y="625" font-size="38" fill="#151515">4</text>
+    <rect x="878" y="476" width="88" height="88" rx="4" fill="#fff" stroke="#151515" stroke-width="6"/><text x="922" y="533" font-size="38" fill="#151515">2</text>
+    <rect x="970" y="660" width="88" height="88" rx="4" fill="#3f7de0" stroke="#151515" stroke-width="6"/><text x="1014" y="717" font-size="38" fill="#fff">32</text>
+    <rect x="1062" y="660" width="88" height="88" rx="4" fill="#f9d55b" stroke="#151515" stroke-width="6"/><text x="1106" y="717" font-size="38" fill="#151515">4</text>
+    <rect x="970" y="568" width="88" height="88" rx="4" fill="#f59b42" stroke="#151515" stroke-width="6"/><text x="1014" y="625" font-size="38" fill="#151515">8</text>
+    <rect x="1062" y="568" width="88" height="88" rx="4" fill="#ef5a33" stroke="#151515" stroke-width="6"/><text x="1106" y="625" font-size="38" fill="#fff">16</text>
+    <rect x="1062" y="476" width="88" height="88" rx="4" fill="#f9d55b" stroke="#151515" stroke-width="6"/><text x="1106" y="533" font-size="38" fill="#151515">4</text>
+    <rect x="418" y="568" width="88" height="88" rx="4" fill="#f9d55b" stroke="#151515" stroke-width="6"/><text x="462" y="625" font-size="38" fill="#151515">4</text>
+  </g>
+</svg>

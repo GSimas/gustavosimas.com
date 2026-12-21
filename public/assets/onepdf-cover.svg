@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Capa autoral do OnePDF</title>
+  <desc id="desc">Várias páginas soltas que se juntam em um único documento PDF.</desc>
+  <defs>
+    <pattern id="grade" width="72" height="72" patternUnits="userSpaceOnUse"><path d="M72 0H0V72" fill="none" stroke="#07130f" stroke-opacity=".08"/></pattern>
+    <g id="folha">
+      <path d="M0 0H138L180 42V240H0Z" fill="#faf8f2" stroke="#07130f" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M138 0V42H180" fill="#e3dfd3" stroke="#07130f" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M26 82H128M26 110H154M26 138H154M26 166H110" stroke="#23705f" stroke-opacity=".45" stroke-width="7"/>
+    </g>
+  </defs>
+  <rect width="1200" height="760" fill="#f1eee7"/>
+  <rect width="1200" height="760" fill="url(#grade)"/>
+  <g transform="rotate(-4 98 92)">
+    <rect x="72" y="66" width="52" height="52" fill="#faf8f2" stroke="#23705f" stroke-width="2.5"/>
+    <text x="98" y="105" text-anchor="middle" fill="#07130f" font-family="Georgia, serif" font-size="36">1</text>
+  </g>
+  <text x="144" y="104" fill="#07130f" font-family="Arial, sans-serif" font-size="32" font-weight="800">One<tspan fill="#23705f">PDF</tspan></text>
+  <text x="70" y="222" fill="#07130f" font-family="Arial, sans-serif" font-size="66" letter-spacing="-3">Todo o seu PDF,</text>
+  <text x="70" y="298" fill="#23705f" font-family="Georgia, serif" font-style="italic" font-size="70" letter-spacing="-2">no navegador.</text>
+  <g>
+    <use href="#folha" transform="translate(706 178) rotate(-16)"/>
+    <use href="#folha" transform="translate(938 118) rotate(13)"/>
+    <g transform="translate(812 150)">
+      <path d="M0 0H158L206 48V276H0Z" fill="#b8ff4a" stroke="#07130f" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M158 0V48H206" fill="#8fd12a" stroke="#07130f" stroke-width="4" stroke-linejoin="round"/>
+      <text x="103" y="176" text-anchor="middle" fill="#07130f" font-family="Arial, sans-serif" font-size="68" font-weight="800" letter-spacing="-3">PDF</text>
+      <path d="M36 214H170" stroke="#07130f" stroke-width="7"/>
+    </g>
+  </g>
+  <rect x="72" y="352" width="478" height="54" fill="#07130f"/>
+  <circle cx="98" cy="379" r="6" fill="#b8ff4a"/>
+  <text x="118" y="387" fill="#f1eee7" font-family="Arial, sans-serif" font-size="23">26 ferramentas, nenhum upload</text>
+  <g fill="#07130f" font-family="Arial, sans-serif" font-size="30">
+    <path d="M72 520H1128" stroke="#07130f" stroke-opacity=".25" stroke-width="2"/>
+    <text x="70" y="588">Juntar</text><text x="250" y="588">Organizar</text><text x="480" y="588">Converter</text><text x="710" y="588">Editar</text><text x="890" y="588">Proteger</text>
+  </g>
+</svg>

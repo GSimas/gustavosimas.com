@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { SectionMarker } from "./SectionMarker";
 import { portfolioCopy, type Language, type Post } from "./content";
 
 const POST_COUNT = 5;
@@ -29,7 +28,6 @@ export function RecentPosts({ language }: { language: Language }) {
     <section id="posts" className="section-wrap section-spacing">
       <div className="section-heading">
         <div>
-          <SectionMarker number="04" label={copy.label} />
           <h2>
             {copy.title1}
             <br />
