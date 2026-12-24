@@ -1,0 +1,26 @@
+// gustavosimas.com no Cloudflare Workers: dist/ vai como arquivos estáticos e o script (worker/index.ts) só atende /api/*.
+// Cabeçalhos das páginas: public/_headers. Chave do Tavo: segredo DEEPSEEK_API_KEY (veja o README), nunca aqui.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "gustavosimas",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  // node:fs e process.env, usados por worker/tavo.ts.
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  // Base de conhecimento do Tavo, embutida como texto.
+  "rules": [{ "type": "Text", "globs": ["**/*.md"], "fallthrough": true }],
+  // 20 perguntas por minuto por IP. namespace_id: inteiro único na conta.
+  "ratelimits": [{ "name": "TAVO_LIMIT", "namespace_id": "4401", "simple": { "limit": 20, "period": 60 } }],
+  "observability": { "enabled": true },
+  // www e http são levados a https://gustavosimas.com por uma regra de redirecionamento da zona. workers.dev fica para conferência.
+  "routes": [
+    { "pattern": "gustavosimas.com", "custom_domain": true },
+    { "pattern": "www.gustavosimas.com", "custom_domain": true }
+  ],
+  "workers_dev": true
+}

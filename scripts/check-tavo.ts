@@ -1,6 +1,6 @@
 // Self-check for Tavo's server guardrails, with DeepSeek mocked out (no key,
 // no network). Run with: npm run check:tavo
-import { handleTavo } from "../netlify/functions/tavo.ts";
+import { handleTavo } from "../worker/tavo.ts";
 import { parseMarkdown } from "../src/tavo-markdown.ts";
 
 const fail = (message: string) => {

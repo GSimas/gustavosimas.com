@@ -1,7 +1,7 @@
 // Self-check for the Medium feed parser, with the network mocked out.
 // Run with: npm run check:posts
 import assert from "node:assert/strict";
-import { handlePosts, parseFeed } from "../netlify/functions/posts.ts";
+import { handlePosts, parseFeed } from "../worker/posts.ts";
 
 const PIXEL = '<img src="https://medium.com/_/stat?event=post.clientViewed&referrerSource=full_rss&postId=abc" width="1" height="1" alt="">';
 const item = (title: string, date: string, html = "<p>Texto.</p>", link = `https://tudoemsimas.medium.com/${date.slice(0, 2)}?source=rss-1`) =>
@@ -48,7 +48,7 @@ try {
   globalThis.fetch = (async () => new Response(many)) as typeof fetch;
   const ok = await handlePosts();
   assert.equal(ok.status, 200);
-  assert.match(ok.headers.get("netlify-cdn-cache-control") ?? "", /s-maxage/);
+  assert.match(ok.headers.get("cache-control") ?? "", /s-maxage/);
   assert.equal(((await ok.json()) as { posts: unknown[] }).posts.length, 5);
 
   const failures: Array<() => Promise<Response>> = [

@@ -1,7 +1,7 @@
 // Latest posts from the Medium blog. The feed sends no CORS header, so the
-// browser can't read it: this runs server-side (Netlify function in production,
+// browser can't read it: this runs server-side (Cloudflare Worker in production,
 // Vite middleware in dev) and hands the page a small JSON instead of 300 KB of XML.
-import type { Post } from "../../src/content.ts";
+import type { Post } from "../src/content.ts";
 
 const FEED = "https://medium.com/feed/@tudoemsimas";
 const LIMIT = 5;
@@ -60,10 +60,9 @@ export async function handlePosts(): Promise<Response> {
       { posts },
       {
         headers: {
-          // The CDN answers for an hour, then refreshes in the background, so a
-          // new post shows up within about an hour and readers never wait on Medium.
-          "cache-control": "public, max-age=300",
-          "netlify-cdn-cache-control": "public, durable, s-maxage=3600, stale-while-revalidate=86400",
+          // worker/index.ts keeps this in Cloudflare's cache for an hour (s-maxage),
+          // so a new post shows up within about an hour.
+          "cache-control": "public, max-age=300, s-maxage=3600",
         },
       },
     );
@@ -73,9 +72,3 @@ export async function handlePosts(): Promise<Response> {
   }
 }
 
-export default handlePosts;
-
-export const config = {
-  path: "/api/posts",
-  method: "GET",
-};

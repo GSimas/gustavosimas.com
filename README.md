@@ -11,7 +11,7 @@ Site pessoal e portfólio interativo de Gustavo Simas da Silva, reunindo pesquis
 - animações com Motion e ícones Lucide;
 - SEO, sitemap, robots, manifesto de web app e metadados sociais;
 - TypeScript, React 19 e Vite;
-- configuração pronta para deploy na Netlify.
+- configuração pronta para deploy no Cloudflare Workers.
 
 ## Instalação
 
@@ -28,15 +28,20 @@ npm run build
 
 Os arquivos finais serão gerados em `dist/`.
 
-## Deploy na Netlify
+## Deploy no Cloudflare Workers
 
-O arquivo `netlify.toml` já contém a configuração necessária:
+`wrangler.jsonc` tem a configuração: `dist/` vai como arquivos estáticos (rotas como
+`/curriculo` caem no `index.html`) e `worker/index.ts` atende só `/api/*`. Os cabeçalhos
+das páginas ficam em `public/_headers`.
 
-- comando de build: `npm run build`
-- diretório de publicação: `dist`
-- Node.js: 20
+```bash
+npm run preview   # build e site no ambiente do Cloudflare, em localhost:8787
+npm run deploy    # build e publicação
+```
 
-Importe o repositório na Netlify e publique. A regra de redirecionamento para SPA já está configurada, permitindo acesso direto a `/curriculo`.
+Para publicar a cada push, ligue o repositório em *Workers & Pages → gustavosimas →
+Settings → Builds*, com build `npm run tavo:links; npm run build` e deploy
+`npx wrangler deploy`.
 
 ## Conteúdo
 
@@ -61,11 +66,11 @@ npm run check:mosaic:browser
 Botão flutuante presente em todas as páginas (`src/Tavo.tsx`). Responde sobre o Gustavo
 com base no conteúdo do site (`src/content.ts`), na voz do guia de estilo, via DeepSeek.
 
-- **Chave:** copie `.env.example` para `.env` e preencha `DEEPSEEK_API_KEY`. Na Netlify,
-  cadastre a mesma variável em *Site configuration → Environment variables*.
-- **Servidor:** `netlify/functions/tavo.ts` (rota `/api/tavo`). Em `npm run dev` a mesma
+- **Chave:** copie `.env.example` para `.env` e preencha `DEEPSEEK_API_KEY`. No
+  Cloudflare ela é um segredo do Worker: `npx wrangler secret bulk .env`.
+- **Servidor:** `worker/tavo.ts` (rota `/api/tavo`). Em `npm run dev` a mesma
   função roda como middleware do Vite; a chave nunca chega ao navegador.
-- **Guardrails:** só aceita a própria origem, rate limit (Netlify + memória), validação e
+- **Guardrails:** só aceita a própria origem, rate limit (Cloudflare + memória), validação e
   limites de entrada, papel `system` bloqueado no cliente, raciocínio do modelo não é
   enviado ao navegador, marcador secreto contra vazamento do prompt, markdown renderizado
   sem HTML, tempo máximo de resposta e escopo/privacidade definidos no prompt.
@@ -82,7 +87,7 @@ com base no conteúdo do site (`src/content.ts`), na voz do guia de estilo, via 
 - **Base extra:** `tavo/faq.md` (perguntas e respostas escritas à mão, com prioridade) e
   `tavo/links.md` (coleta automática de todos os links externos do site: GitHub via API,
   ORCID, Spotify, projetos e artigos; LinkedIn, Instagram e Lattes exigem login e ficam de
-  fora). A coleta roda a cada deploy na Netlify; localmente, `npm run tavo:links`.
+  fora). Para atualizar: `npm run tavo:links`.
 
 ```bash
 npm run check:tavo

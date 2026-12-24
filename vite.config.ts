@@ -1,10 +1,10 @@
 import { defineConfig, loadEnv, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import { Readable } from "node:stream";
-import { handlePosts } from "./netlify/functions/posts";
-import { handleTavo } from "./netlify/functions/tavo";
+import { handlePosts } from "./worker/posts";
+import { handleTavo } from "./worker/tavo";
 
-// In dev, serve Tavo's Netlify function from the Vite server itself, so
+// In dev, serve Tavo's API from the Vite server itself, so
 // `npm run dev` is enough. DEEPSEEK_API_KEY comes from .env and stays here,
 // on the server; only VITE_-prefixed variables ever reach the browser.
 function tavoDev(): Plugin {

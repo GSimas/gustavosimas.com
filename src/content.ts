@@ -1,5 +1,5 @@
 // Home page content, shared by the pages and Tavo's knowledge base
-// (netlify/functions/tavo.ts): one source, so the assistant never drifts from
+// (worker/tavo.ts): one source, so the assistant never drifts from
 // what the site says.
 
 export type Category = "Pesquisa" | "Tecnologia" | "Literatura" | "Audiovisual" | "Jogos";

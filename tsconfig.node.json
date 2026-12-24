@@ -18,7 +18,7 @@
   },
   "include": [
     "vite.config.ts",
-    "netlify",
+    "worker",
     "src/content.ts",
     "src/content-cv.ts",
     "src/content-creations.ts"
