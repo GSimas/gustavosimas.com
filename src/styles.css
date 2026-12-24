@@ -27,6 +27,13 @@
   --violet: #6a0fc6;
   --gold: #8a5a00;
   --mustard: #f2b630;
+  /* Chart series in Tavo's answers, told apart by colour-blind readers too. */
+  --chart-1: #7410d8;
+  --chart-2: #0b87a5;
+  --chart-3: #b87800;
+  --chart-4: #d0417e;
+  --chart-5: #1f7a35;
+  --chart-6: #c9401a;
   --paper: #f4f3ee;
   --ink: #161616;
   --art: #7410d8;
@@ -68,6 +75,12 @@
   --cyan: #75d7ef;
   --violet: #b98cff;
   --gold: #f2b630;
+  --chart-1: #9d6bf0;
+  --chart-2: #1f9fbd;
+  --chart-3: #c48a12;
+  --chart-4: #ee68a6;
+  --chart-5: #2f9a5f;
+  --chart-6: #e06030;
   --science: #0f1e18;
   color-scheme: dark;
 }
@@ -88,6 +101,12 @@
   --cyan: #74e8ff;
   --violet: #bf94ff;
   --gold: #ffe066;
+  --chart-1: var(--violet);
+  --chart-2: var(--cyan);
+  --chart-3: var(--gold);
+  --chart-4: #ff9ecb;
+  --chart-5: #7dffa0;
+  --chart-6: #ff9a6b;
   --mustard: #fff;
 }
 
@@ -107,6 +126,9 @@
   --cyan: #00566d;
   --violet: #3b186b;
   --gold: #805b00;
+  --chart-4: #a8135a;
+  --chart-5: #0f5c22;
+  --chart-6: #a02c0a;
   --mustard: #000;
 }
 
@@ -1272,6 +1294,9 @@ img {
 .visual-literadados {
   background: #fff;
 }
+.visual-sabemos {
+  background: #1f2fc0;
+}
 .visual-onepdf {
   background: #f1eee7;
 }
@@ -1294,9 +1319,6 @@ img {
   background: #0d1b28;
 }
 
-.visual-sabemos {
-  background: #1f2fc0;
-}
 .project-body {
   flex: 1;
   min-width: 0;
@@ -4033,7 +4055,7 @@ a.post-row:hover h3 {
   position: fixed;
   right: 24px;
   bottom: 88px;
-  z-index: 80;
+  z-index: 81;
   display: flex;
   flex-direction: column;
   width: min(410px, calc(100vw - 32px));
@@ -4048,11 +4070,27 @@ a.post-row:hover h3 {
   font-family: var(--sans);
 }
 
+/* Full screen. The way in and out is animated in Tavo.tsx; the side padding
+   below keeps a readable column centred at every width in between. */
+.tavo-panel.full {
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100dvh;
+  background: var(--panel-solid);
+  border-color: transparent;
+  border-radius: 0;
+}
+
+:root:has(.tavo-panel.full) {
+  overflow: hidden;
+}
+
 .tavo-head {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 14px 12px 12px 16px;
+  padding: 14px max(12px, calc((100% - 760px) / 2)) 12px max(16px, calc((100% - 760px) / 2));
   border-bottom: 1px solid var(--line);
 }
 
@@ -4126,11 +4164,14 @@ a.post-row:hover h3 {
 .tavo-thread {
   flex: 1;
   overflow-y: auto;
-  padding: 16px;
-  display: grid;
-  align-content: start;
-  gap: 14px;
+  padding: 16px max(16px, calc((100% - 760px) / 2));
   overscroll-behavior: contain;
+}
+
+.tavo-thread > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
 }
 
 .tavo-empty p {
@@ -4161,13 +4202,15 @@ a.post-row:hover h3 {
 }
 
 .tavo-msg {
-  max-width: 92%;
+  min-width: 0;
   font-size: 0.9rem;
   line-height: 1.6;
 }
 
 .tavo-msg.user {
   justify-self: end;
+  max-width: 92%;
+  overflow-wrap: anywhere;
   padding: 10px 14px;
   background: color-mix(in srgb, var(--accent) 12%, var(--panel));
   border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
@@ -4210,6 +4253,639 @@ a.post-row:hover h3 {
 .tavo-md strong {
   color: var(--text);
   font-weight: 600;
+}
+
+.tavo-md {
+  overflow-wrap: anywhere;
+}
+
+.tavo-md h3,
+.tavo-md h4 {
+  margin: 16px 0 6px;
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.tavo-md h4 {
+  font-size: 1rem;
+}
+
+.tavo-md :not(pre) > code {
+  padding: 1px 5px;
+  background: var(--panel-hover);
+  border-radius: 4px;
+  font-size: 0.875em;
+}
+
+.tavo-pending {
+  padding: 28px 12px;
+  color: var(--muted);
+  border: 1px dashed var(--line-strong);
+  border-radius: 10px;
+  text-align: center;
+}
+
+.tavo-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.tavo-md .tavo-scroll:focus-visible {
+  outline-offset: -2px;
+}
+
+.tavo-scroll table {
+  width: 100%;
+  margin: 0 0 10px;
+  border-collapse: collapse;
+  font-size: max(var(--minimum-text-size), 0.875rem);
+  line-height: 1.45;
+  overflow-wrap: normal;
+}
+
+.tavo-scroll th,
+.tavo-scroll td {
+  min-width: 5rem;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  font-variant-numeric: tabular-nums;
+}
+
+.tavo-scroll th {
+  color: var(--text);
+  border-bottom-color: var(--line-strong);
+  font-weight: 600;
+}
+
+.tavo-code {
+  margin: 0 0 10px;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.tavo-code > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 4px 2px 12px;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+  font-size: var(--minimum-text-size);
+}
+
+.tavo-code button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 8px;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+}
+
+.tavo-code button:hover {
+  color: var(--text);
+}
+
+.tavo-code pre {
+  margin: 0;
+  padding: 10px 12px;
+  font-size: var(--minimum-text-size);
+  line-height: 1.5;
+  overflow-wrap: normal;
+}
+
+.tavo-chart,
+.tavo-diagram {
+  margin: 0 0 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.tavo-chart figcaption {
+  margin-bottom: 10px;
+  color: var(--text);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.tavo-chart figcaption small {
+  color: var(--muted);
+  font-size: inherit;
+  font-weight: 400;
+}
+
+.tavo-md summary {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: var(--minimum-text-size);
+  cursor: pointer;
+}
+
+.tavo-md details[open] summary {
+  margin-bottom: 8px;
+}
+
+.tavo-chart [data-series="0"] { --series: var(--chart-1); }
+.tavo-chart [data-series="1"] { --series: var(--chart-2); }
+.tavo-chart [data-series="2"] { --series: var(--chart-3); }
+.tavo-chart [data-series="3"] { --series: var(--chart-4); }
+.tavo-chart [data-series="4"] { --series: var(--chart-5); }
+.tavo-chart [data-series="5"] { --series: var(--chart-6); }
+
+.tavo-chart-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.tavo-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tavo-chart-tools button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 3px 9px;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: var(--minimum-text-size);
+  transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+}
+
+.tavo-chart-tools button:hover:not(:disabled),
+.tavo-chart-tools button[aria-pressed="true"] {
+  color: var(--text);
+  border-color: var(--line-strong);
+}
+
+.tavo-sort[aria-pressed="true"] {
+  background: var(--bg-soft);
+}
+
+.tavo-chart-tools button:disabled {
+  cursor: default;
+}
+
+.tavo-legend button[aria-pressed="false"] {
+  text-decoration: line-through;
+}
+
+.tavo-legend button::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background: var(--series);
+  border: 2px solid var(--series);
+  border-radius: 3px;
+  transition: background-color 0.2s;
+}
+
+.tavo-legend button[aria-pressed="false"]::before {
+  background: transparent;
+}
+
+/* Holds the hidden live text here; loose, it would let the panel itself scroll. */
+.tavo-explore {
+  position: relative;
+  border-radius: 6px;
+}
+
+.tavo-explore:focus-visible {
+  outline-offset: 4px;
+}
+
+.tavo-bars {
+  display: grid;
+  grid-template-columns: fit-content(40%) minmax(0, 1fr);
+  color: var(--muted);
+  font-size: var(--minimum-text-size);
+  line-height: 1.3;
+}
+
+/* The row is the target, not just the painted bar. */
+.tavo-row {
+  position: relative;
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  column-gap: 10px;
+  align-items: center;
+  padding: 4px 0;
+}
+
+.tavo-row > span:first-child {
+  transition: color 0.2s;
+}
+
+.tavo-row.on {
+  z-index: 1;
+}
+
+.tavo-row.on > span:first-child {
+  color: var(--text);
+}
+
+.tavo-row > div {
+  display: grid;
+  gap: 2px;
+}
+
+.tavo-stack,
+.tavo-bars div[data-series] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(2.5rem, auto);
+  gap: 8px;
+  align-items: center;
+}
+
+.tavo-bars div[data-series] > span {
+  position: relative;
+  height: 14px;
+}
+
+.tavo-stack > span {
+  display: flex;
+  height: 14px;
+}
+
+/* The gap is part of each segment, so the row's length stays true. */
+.tavo-stack > span i {
+  position: static;
+  flex: none;
+  min-width: 0;
+  background: linear-gradient(var(--series), var(--series)) left / calc(100% - 2px) 100% no-repeat;
+  border-radius: 0;
+}
+
+.tavo-row.on .tavo-stack i {
+  scale: 1 1.3;
+}
+
+.tavo-bars i {
+  position: absolute;
+  inset-block: 0;
+  min-width: 1px;
+  background: var(--series);
+  border-radius: 0 4px 4px 0;
+  transform-origin: left;
+  transition: left 0.35s, width 0.35s, inset-block 0.2s, scale 0.2s, opacity 0.2s;
+}
+
+.tavo-row.on i {
+  inset-block: -2px;
+}
+
+.tavo-bars[data-active] .tavo-row:not(.on) i {
+  opacity: 0.4;
+}
+
+.tavo-bars i.negative {
+  transform-origin: right;
+  border-radius: 4px 0 0 4px;
+}
+
+.tavo-row > div b {
+  color: var(--text);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.tavo-lines {
+  display: flex;
+  gap: 8px;
+  height: 210px;
+  padding: 8px 0 30px;
+  color: var(--muted);
+  font-size: var(--minimum-text-size);
+  line-height: 1;
+}
+
+/* Every mark sits in the same grid cell, so the widest one sets the column. */
+.tavo-axis {
+  display: grid;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.tavo-axis span {
+  position: relative;
+  grid-area: 1 / 1;
+  align-self: start;
+  height: 100%;
+  margin-top: -0.5em;
+}
+
+.tavo-plot {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.tavo-plot svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.tavo-plot svg * {
+  vector-effect: non-scaling-stroke;
+}
+
+.tavo-plot line {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.tavo-plot polyline {
+  fill: none;
+  stroke: var(--series);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.tavo-plot polygon {
+  fill: var(--series);
+  fill-opacity: 0.18;
+}
+
+.tavo-point {
+  position: absolute;
+  inset-block: 0;
+}
+
+.tavo-point.on {
+  z-index: 1;
+  background: linear-gradient(var(--line-strong), var(--line-strong)) center / 1px 100% no-repeat;
+}
+
+.tavo-point i {
+  position: absolute;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  background: var(--series);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--panel-solid);
+  transform: translate(-50%, -50%);
+  transition: scale 0.2s;
+}
+
+.tavo-point.on i {
+  scale: 1.5;
+}
+
+.tavo-point > small {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  overflow: hidden;
+  font-size: inherit;
+  line-height: 1.2;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.tavo-tip {
+  position: absolute;
+  top: 0;
+  left: calc(50% + 10px);
+  z-index: 2;
+  display: grid;
+  gap: 4px;
+  width: max-content;
+  max-width: min(220px, 80%);
+  padding: 8px 10px;
+  color: var(--text);
+  background: var(--panel-solid);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  line-height: 1.3;
+  pointer-events: none;
+}
+
+.tavo-tip b {
+  color: var(--text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.tavo-tip small {
+  color: var(--muted);
+  font-size: inherit;
+}
+
+.tavo-tip [data-series]::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 3px;
+  margin-right: 6px;
+  vertical-align: middle;
+  background: var(--series);
+  border-radius: 2px;
+}
+
+/* Below its bar in the first half of the chart, above it in the second. */
+.tavo-row .tavo-tip {
+  top: calc(100% + 2px);
+  right: 4rem;
+  left: auto;
+}
+
+.tavo-row.end .tavo-tip {
+  top: auto;
+  bottom: calc(100% + 2px);
+}
+
+.tavo-point.end .tavo-tip {
+  right: calc(50% + 10px);
+  left: auto;
+}
+
+.tavo-point .tavo-tip {
+  max-width: 180px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tavo-bars i {
+    animation: tavo-grow 0.6s cubic-bezier(0.2, 0, 0.1, 1) backwards;
+  }
+  .tavo-slices svg {
+    animation: tavo-sweep 0.8s cubic-bezier(0.2, 0, 0.1, 1);
+  }
+  .tavo-plot g {
+    animation: tavo-reveal 0.8s ease-out backwards;
+  }
+  .tavo-point i {
+    animation: tavo-fade 0.25s backwards;
+  }
+  .tavo-tip {
+    animation: tavo-fade 0.15s;
+  }
+}
+
+/* Registered so the angle can animate; without support the chart just appears. */
+@property --sweep {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 360deg;
+}
+
+@keyframes tavo-sweep {
+  from { --sweep: 0deg; }
+}
+
+@keyframes tavo-grow {
+  from { transform: scaleX(0); }
+}
+
+@keyframes tavo-reveal {
+  from { clip-path: inset(-10% 100% -10% 0); }
+  to { clip-path: inset(-10% 0 -10% 0); }
+}
+
+@keyframes tavo-fade {
+  from { opacity: 0; }
+}
+
+/* The round chart and its rows sit side by side when there is room. */
+.tavo-slices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  align-items: center;
+  justify-content: center;
+}
+
+.tavo-slices svg {
+  flex: none;
+  width: 190px;
+  height: 190px;
+  mask-image: conic-gradient(#000 var(--sweep), transparent 0);
+}
+
+.tavo-slices path {
+  fill: var(--series);
+  stroke: var(--panel-solid);
+  stroke-width: 1;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.tavo-slices[data-active] path:not(.on) {
+  opacity: 0.4;
+}
+
+.tavo-slices text {
+  fill: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.tavo-slices tspan + tspan {
+  fill: var(--muted);
+  font-size: 7.5px;
+  font-weight: 400;
+}
+
+.tavo-md .tavo-slices ul {
+  flex: 1 1 210px;
+  max-width: 340px;
+  margin: 0;
+  padding: 0;
+  color: var(--muted);
+  font-size: var(--minimum-text-size);
+  line-height: 1.3;
+  list-style: none;
+}
+
+.tavo-md .tavo-slices li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0;
+  padding: 5px 6px;
+  border-radius: 6px;
+  transition: color 0.2s, background-color 0.2s;
+}
+
+.tavo-slices li::before {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 10px;
+  background: var(--series);
+  border-radius: 3px;
+}
+
+.tavo-slices li > span {
+  flex: 1;
+  min-width: 0;
+}
+
+.tavo-slices li b,
+.tavo-slices li small {
+  color: var(--text);
+  font-size: inherit;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.tavo-slices li small {
+  min-width: 3.4em;
+  font-weight: 400;
+  text-align: right;
+}
+
+.tavo-slices li.on {
+  color: var(--text);
+  background: var(--panel-hover);
+}
+
+/* Diagrams keep their own size on a sheet of paper, in every theme. */
+.tavo-diagram .tavo-scroll {
+  padding: 10px;
+  background: #fff;
+  border-radius: 6px;
+}
+
+.tavo-diagram img {
+  display: block;
+  height: auto;
+  margin: 0 auto;
+}
+
+@media (forced-colors: active) {
+  .tavo-bars i,
+  .tavo-point i,
+  .tavo-legend button::before,
+  .tavo-tip [data-series]::before,
+  .tavo-slices path,
+  .tavo-slices li::before {
+    forced-color-adjust: none;
+  }
 }
 
 .tavo-thinking {
@@ -4263,7 +4939,7 @@ a.post-row:hover h3 {
   display: flex;
   align-items: flex-end;
   gap: 8px;
-  padding: 12px;
+  padding: 12px max(12px, calc((100% - 760px) / 2));
   border-top: 1px solid var(--line);
 }
 
@@ -4311,7 +4987,7 @@ a.post-row:hover h3 {
     height: 48px;
   }
 
-  .tavo-panel {
+  .tavo-panel:not(.full) {
     right: 8px;
     bottom: 76px;
     width: calc(100vw - 16px);

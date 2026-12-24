@@ -17,6 +17,7 @@
     "check:repel": "node scripts/check-repel.ts",
     "check:mosaic:browser": "node scripts/check-mosaic-browser.mjs",
     "check:tavo": "node scripts/check-tavo.ts",
+    "check:markdown": "node scripts/check-markdown.ts",
     "check:posts": "node scripts/check-posts.ts",
     "tavo:links": "node scripts/tavo-links.mjs",
     "audit": "node scripts/audit.mjs"
@@ -24,6 +25,7 @@
   "dependencies": {
     "gifenc": "^1.0.3",
     "lucide-react": "^0.468.0",
+    "mermaid": "13.0.0",
     "motion": "^11.15.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"

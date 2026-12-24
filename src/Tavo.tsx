@@ -1,7 +1,9 @@
-import { Fragment, memo, useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { memo, useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { AnimatePresence, m } from "motion/react";
-import { ArrowUp, RotateCcw, Square, X } from "lucide-react";
+import { ArrowUp, Maximize2, Minimize2, RotateCcw, Square, X } from "lucide-react";
 import type { Language } from "./content";
+import { toPlainText } from "./tavo-markdown";
+import { TavoMarkdown } from "./TavoMarkdown";
 
 // Tavo lives beside the pages (mounted once in App), not inside any of them, so
 // a reply keeps streaming while the reader moves between routes. The thread is
@@ -64,6 +66,9 @@ const copy = {
   pt: {
     open: "Abrir o Tavo, assistente de IA",
     close: "Fechar o Tavo",
+    expand: "Expandir para tela cheia",
+    contract: "Voltar ao tamanho normal",
+    spoken: { chart: "Gráfico", mermaid: "Diagrama" },
     title: "Tavo",
     badge: "IA",
     subtitle: "Assistente de IA sobre Gustavo Simas",
@@ -78,7 +83,7 @@ const copy = {
     you: "Você",
     stopped: "Resposta interrompida.",
     intro: "Oi! Eu sou o Tavo, uma IA treinada (bem, instruída) com o que está publicado neste site. Posso contar sobre a trajetória do Gustavo, as pesquisas, os livros, as criações e como falar com ele.",
-    suggestions: ["Quem é o Gustavo Simas?", "Quais livros ele publicou?", "O que ele pesquisa no doutorado?", "Como entrar em contato?"],
+    suggestions: ["Quem é o Gustavo Simas?", "Quais livros ele publicou?", "O que ele pesquisa no doutorado?", "Faça um gráfico das publicações por ano", "Desenhe a trajetória dele em um diagrama", "Como entrar em contato?"],
     errors: {
       429: "Muitas perguntas em pouco tempo. Espere um minuto e tente de novo.",
       503: "O Tavo ainda não foi configurado neste ambiente.",
@@ -90,6 +95,9 @@ const copy = {
   en: {
     open: "Open Tavo, the AI assistant",
     close: "Close Tavo",
+    expand: "Expand to full screen",
+    contract: "Back to normal size",
+    spoken: { chart: "Chart", mermaid: "Diagram" },
     title: "Tavo",
     badge: "AI",
     subtitle: "AI assistant about Gustavo Simas",
@@ -104,7 +112,7 @@ const copy = {
     you: "You",
     stopped: "Answer interrupted.",
     intro: "Hi! I'm Tavo, an AI instructed with what is published on this site. I can tell you about Gustavo's path, research, books, creations and how to reach him.",
-    suggestions: ["Who is Gustavo Simas?", "Which books has he published?", "What is his PhD research about?", "How can I contact him?"],
+    suggestions: ["Who is Gustavo Simas?", "Which books has he published?", "What is his PhD research about?", "Chart his publications by year", "Draw his career path as a diagram", "How can I contact him?"],
     errors: {
       429: "Too many questions in a short time. Wait a minute and try again.",
       503: "Tavo is not configured in this environment yet.",
@@ -123,6 +131,19 @@ function loadThread(): Message[] {
   } catch {
     return [];
   }
+}
+
+// Where the panel is right now, as offsets from the corner it is anchored to.
+function panelBox(panel: HTMLElement): Keyframe {
+  const box = panel.getBoundingClientRect();
+  const { clientWidth, clientHeight } = document.documentElement;
+  return {
+    right: `${clientWidth - box.right}px`,
+    bottom: `${clientHeight - box.bottom}px`,
+    width: `${box.width}px`,
+    height: `${box.height}px`,
+    borderRadius: getComputedStyle(panel).borderRadius,
+  };
 }
 
 const id = () => Math.random().toString(36).slice(2);
@@ -149,6 +170,12 @@ export function Tavo({ language, navigate }: { language: Language; navigate: (pa
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const fabRef = useRef<HTMLButtonElement>(null);
   const wasOpen = useRef(false);
+  const [expanded, setExpanded] = useState(false);
+  const panelRef = useRef<HTMLElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const resizeFrom = useRef<Keyframe | null>(null);
+  const atBottom = useRef(true);
+  const lastTop = useRef(0);
   const busy = messages.some((m) => m.status === "thinking" || m.status === "streaming");
 
   useEffect(() => {
@@ -162,10 +189,20 @@ export function Tavo({ language, navigate }: { language: Language; navigate: (pa
     }
   }, [messages, busy]);
 
+  // Follow the conversation as it grows (new text, a diagram that finished
+  // drawing, the panel changing size), unless the reader scrolled up.
   useEffect(() => {
     const list = listRef.current;
-    if (list) list.scrollTop = list.scrollHeight;
-  }, [messages, open]);
+    if (!open || !list || !contentRef.current) return;
+    // An empty chat opens at the top, on the notice that this is an AI.
+    atBottom.current = !!list.querySelector(".tavo-msg");
+    const observer = new ResizeObserver(() => {
+      if (atBottom.current) list.scrollTop = list.scrollHeight;
+    });
+    observer.observe(list);
+    observer.observe(contentRef.current);
+    return () => observer.disconnect();
+  }, [open]);
 
   useEffect(() => {
     // Closing hands focus back to the button that opened the panel.
@@ -175,10 +212,61 @@ export function Tavo({ language, navigate }: { language: Language; navigate: (pa
     }
     wasOpen.current = true;
     inputRef.current?.focus();
-    const onKey = (event: KeyboardEvent) => event.key === "Escape" && setOpen(false);
+  }, [open]);
+
+  const close = () => {
+    setOpen(false);
+    setExpanded(false);
+  };
+
+  const resize = useCallback((full: boolean) => {
+    if (panelRef.current) resizeFrom.current = panelBox(panelRef.current);
+    setExpanded(full);
+  }, []);
+
+  // CSS holds the two sizes; this only plays the way from one to the other,
+  // starting from wherever a previous run was interrupted.
+  useLayoutEffect(() => {
+    const panel = panelRef.current;
+    const from = resizeFrom.current;
+    resizeFrom.current = null;
+    if (!panel || !from || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    panel.getAnimations().forEach((animation) => animation.id === "tavo-resize" && animation.cancel());
+    panel.animate([from, panelBox(panel)], { id: "tavo-resize", duration: 380, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+  }, [expanded]);
+
+  useEffect(() => {
+    if (!open) return;
+    // Esc undoes one step at a time: full screen first, then the panel.
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      if (expanded) resize(false);
+      else setOpen(false);
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
+  }, [open, expanded, resize]);
+
+  // In full screen the page is covered, so focus must not wander into it. The
+  // live region stays reachable, which is also why this isn't aria-modal.
+  useEffect(() => {
+    const panel = panelRef.current;
+    if (!expanded || !panel) return;
+    const covered = [...(panel.parentElement?.children ?? [])].filter((element) => element !== panel && !element.hasAttribute("aria-live"));
+    covered.forEach((element) => element.toggleAttribute("inert", true));
+    const onBack = () => resize(false);
+    window.addEventListener("popstate", onBack);
+    return () => {
+      covered.forEach((element) => element.toggleAttribute("inert", false));
+      window.removeEventListener("popstate", onBack);
+    };
+  }, [expanded, resize]);
+
+  // Following a link to another page of the site uncovers that page.
+  const follow = useCallback((path: string) => {
+    resize(false);
+    navigate(path);
+  }, [navigate, resize]);
 
   const patch = (messageId: string, change: (m: Message) => Partial<Message>) =>
     setMessages((all) => all.map((m) => (m.id === messageId ? { ...m, ...change(m) } : m)));
@@ -188,10 +276,14 @@ export function Tavo({ language, navigate }: { language: Language; navigate: (pa
     if (!question || busy) return;
     const history = messages
       .filter((m) => m.content && (m.role === "user" || m.status === "done"))
-      .map(({ role, content }) => ({ role, content }));
+      // The server reads the last 12 turns and refuses oversized ones; tables
+      // and diagrams make long answers common, so trim before sending.
+      .slice(-11)
+      .map(({ role, content }) => ({ role, content: content.slice(0, 6000) }));
     const answerId = id();
     const at = Date.now();
     setMessages((all) => [...all, { id: id(), role: "user", content: question, at }, { id: answerId, role: "assistant", content: "", at, status: "thinking" }]);
+    atBottom.current = true;
     setDraft("");
     setAnnouncement(t.thinking);
 
@@ -240,7 +332,7 @@ export function Tavo({ language, navigate }: { language: Language; navigate: (pa
       if (!finished) fail("default");
       // Screen readers get the finished answer once, as plain text, rather
       // than a live region chattering through every streamed fragment.
-      else setAnnouncement(`${t.aiLabel}: ${full.replace(/\*\*|\*|\[([^\]]+)\]\([^)]*\)/g, "$1")}`);
+      else setAnnouncement(`${t.aiLabel}: ${toPlainText(full, t.spoken)}`);
     } catch {
       if (controller.signal.aborted) patch(answerId, () => ({ status: "stopped" }));
       else fail("default");
@@ -260,8 +352,9 @@ export function Tavo({ language, navigate }: { language: Language; navigate: (pa
       <AnimatePresence>
         {open && (
           <m.section
+            ref={panelRef}
             id="tavo-panel"
-            className="tavo-panel"
+            className={`tavo-panel${expanded ? " full" : ""}`}
             role="dialog"
             aria-label={`${t.title} — ${t.subtitle}`}
             initial={{ opacity: 0, y: 16, scale: 0.98 }}
@@ -276,25 +369,40 @@ export function Tavo({ language, navigate }: { language: Language; navigate: (pa
                 <small>{t.subtitle}</small>
               </div>
               <button className="tavo-icon" onClick={clear} aria-label={t.clear} title={t.clear}><RotateCcw size={16} /></button>
-              <button className="tavo-icon" onClick={() => setOpen(false)} aria-label={t.close} title={t.close}><X size={18} /></button>
+              <button className="tavo-icon" onClick={() => resize(!expanded)} aria-label={expanded ? t.contract : t.expand} title={expanded ? t.contract : t.expand}>
+                {expanded ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
+              </button>
+              <button className="tavo-icon" onClick={close} aria-label={t.close} title={t.close}><X size={18} /></button>
             </header>
 
-            <div className="tavo-thread" ref={listRef}>
-              {/* Opens every conversation and scrolls away with it. */}
-              <p className="tavo-disclaimer" role="note">
-                {t.disclaimer} <a href="mailto:contato@gustavosimas.com">contato@gustavosimas.com</a>.
-              </p>
-              {messages.length === 0 && (
-                <div className="tavo-empty">
-                  <p>{t.intro}</p>
-                  <div className="tavo-suggestions">
-                    {t.suggestions.map((s) => <button key={s} onClick={() => send(s)}>{s}</button>)}
+            <div
+              className="tavo-thread"
+              ref={listRef}
+              onScroll={({ currentTarget: list }) => {
+                // Text can outrun this event, so being far from the end only
+                // counts as leaving it when the list moved up.
+                if (list.scrollHeight - list.scrollTop - list.clientHeight < 40) atBottom.current = true;
+                else if (list.scrollTop < lastTop.current) atBottom.current = false;
+                lastTop.current = list.scrollTop;
+              }}
+            >
+              <div ref={contentRef}>
+                {/* Opens every conversation and scrolls away with it. */}
+                <p className="tavo-disclaimer" role="note">
+                  {t.disclaimer} <a href="mailto:contato@gustavosimas.com">contato@gustavosimas.com</a>.
+                </p>
+                {messages.length === 0 && (
+                  <div className="tavo-empty">
+                    <p>{t.intro}</p>
+                    <div className="tavo-suggestions">
+                      {t.suggestions.map((s) => <button key={s} onClick={() => send(s)}>{s}</button>)}
+                    </div>
                   </div>
-                </div>
-              )}
-              {messages.map((m) => (
-                <MessageItem key={m.id} message={m} language={language} navigate={navigate} />
-              ))}
+                )}
+                {messages.map((m) => (
+                  <MessageItem key={m.id} message={m} language={language} navigate={follow} />
+                ))}
+              </div>
             </div>
 
             <form
@@ -332,7 +440,7 @@ export function Tavo({ language, navigate }: { language: Language; navigate: (pa
       <button
         ref={fabRef}
         className={`tavo-fab${busy ? " busy" : ""}`}
-        onClick={() => setOpen((value) => !value)}
+        onClick={() => (open ? close() : setOpen(true))}
         aria-label={open ? t.close : t.open}
         aria-expanded={open}
         aria-controls="tavo-panel"
@@ -362,7 +470,7 @@ const MessageItem = memo(function MessageItem({ message: m, language, navigate }
       ) : m.role === "user" ? (
         <p>{m.content}</p>
       ) : (
-        <div className="tavo-md">{renderMarkdown(m.content, navigate)}</div>
+        <div className="tavo-md"><TavoMarkdown text={m.content} streaming={m.status === "streaming"} language={language} navigate={navigate} /></div>
       )}
       {m.status === "streaming" && <span className="tavo-caret" aria-hidden="true" />}
       {m.status === "stopped" && <em className="tavo-note">{t.stopped}</em>}
@@ -370,50 +478,3 @@ const MessageItem = memo(function MessageItem({ message: m, language, navigate }
     </article>
   );
 });
-
-// A deliberately small markdown subset (paragraphs, lists, bold, italic, links)
-// rendered as React nodes, never as HTML: model output can't inject markup.
-function renderMarkdown(text: string, navigate: (path: string) => void): ReactNode {
-  return text.split(/\n{2,}/).map((block, index) => {
-    const lines = block.split("\n").filter((line) => line.trim());
-    if (lines.length && lines.every((line) => /^\s*([-*•]|\d+[.)])\s+/.test(line))) {
-      const ordered = /^\s*\d/.test(lines[0]);
-      const items = lines.map((line, i) => <li key={i}>{inline(line.replace(/^\s*([-*•]|\d+[.)])\s+/, ""), navigate)}</li>);
-      return ordered ? <ol key={index}>{items}</ol> : <ul key={index}>{items}</ul>;
-    }
-    return (
-      <p key={index}>
-        {lines.map((line, i) => (
-          <Fragment key={i}>
-            {i > 0 && <br />}
-            {inline(line.replace(/^#+\s*/, ""), navigate)}
-          </Fragment>
-        ))}
-      </p>
-    );
-  });
-}
-
-function inline(text: string, navigate: (path: string) => void): ReactNode[] {
-  const parts = text.split(/(\*\*[^*]+\*\*|\*[^*\s][^*]*\*|\[[^\]]+\]\([^)\s]+\))/g);
-  return parts.map((part, i) => {
-    if (part.startsWith("**") && part.endsWith("**") && part.length > 4) return <strong key={i}>{part.slice(2, -2)}</strong>;
-    if (part.startsWith("*") && part.endsWith("*") && part.length > 2) return <em key={i}>{part.slice(1, -1)}</em>;
-    const link = part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/);
-    if (link) {
-      const [, label, href] = link;
-      // Internal routes go through the SPA router, so following one doesn't
-      // reload the page and cut off a reply that is still streaming.
-      if (/^\/(curriculo|criacoes)?$/.test(href)) {
-        return (
-          <a key={i} href={href} onClick={(event) => { event.preventDefault(); navigate(href); }}>{label}</a>
-        );
-      }
-      if (/^(https?:\/\/|mailto:)/i.test(href)) {
-        return <a key={i} href={href} target="_blank" rel="noopener noreferrer nofollow">{label}</a>;
-      }
-      return label;
-    }
-    return part;
-  });
-}

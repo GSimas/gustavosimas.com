@@ -73,6 +73,12 @@ com base no conteúdo do site (`src/content.ts`), na voz do guia de estilo, via 
   provedor processa as mensagens e o contato para confirmar informações; cada resposta é
   rotulada como gerada por IA.
 
+- **Skills visuais:** tabelas, gráficos (barras, barras empilhadas, linhas, área, pizza e
+  rosca; bloco `chart`, JSON validado em
+  `src/tavo-markdown.ts`), diagramas Mermaid (baixado só quando aparece um diagrama e
+  exibido como imagem) e blocos com botão de copiar. O prompt ensina os formatos; o que
+  não passa na validação aparece como texto. Desenho em `src/TavoMarkdown.tsx`.
+
 - **Base extra:** `tavo/faq.md` (perguntas e respostas escritas à mão, com prioridade) e
   `tavo/links.md` (coleta automática de todos os links externos do site: GitHub via API,
   ORCID, Spotify, projetos e artigos; LinkedIn, Instagram e Lattes exigem login e ficam de
@@ -80,6 +86,7 @@ com base no conteúdo do site (`src/content.ts`), na voz do guia de estilo, via 
 
 ```bash
 npm run check:tavo
+npm run check:markdown
 ```
 
 ## Auditoria de desempenho e acessibilidade
