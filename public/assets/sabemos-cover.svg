@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Capa autoral do Sabemos</title>
+  <desc id="desc">Uma folha cujas nervuras formam uma rede de nós, sobre fundo azul com luzes difusas.</desc>
+  <defs>
+    <linearGradient id="fundo" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5a3fe0"/><stop offset=".5" stop-color="#1f2fc0"/><stop offset="1" stop-color="#060d4a"/></linearGradient>
+    <radialGradient id="luz"><stop stop-color="#a9dcff" stop-opacity=".75"/><stop offset="1" stop-color="#a9dcff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1200" height="760" fill="url(#fundo)"/>
+  <circle cx="1130" cy="560" r="330" fill="url(#luz)"/>
+  <circle cx="20" cy="120" r="240" fill="url(#luz)" opacity=".6"/>
+  <g transform="translate(200 -40) scale(.68)">
+  <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M700 570C700 330 840 170 1080 170C1080 410 940 570 700 570Z" fill="#fff" fill-opacity=".12" stroke-width="12"/>
+    <path d="M640 630L1080 170" stroke-width="12"/>
+    <path d="M786 477L764 350M786 477L910 508M884 375L872 232M884 375L1026 372M764 350L884 375L910 508M872 232L980 275L1026 372" stroke-width="6" stroke-opacity=".75"/>
+  </g>
+  <g fill="#fff">
+    <circle cx="786" cy="477" r="19"/><circle cx="764" cy="350" r="15"/><circle cx="910" cy="508" r="15"/>
+    <circle cx="884" cy="375" r="24"/><circle cx="872" cy="232" r="15"/><circle cx="1026" cy="372" r="15"/><circle cx="980" cy="275" r="17"/>
+  </g>
+  <circle cx="1080" cy="170" r="42" fill="#f2b35b" stroke="#fff" stroke-width="8"/>
+  </g>
+  <g fill="#fff">
+    <text x="70" y="190" font-family="Outfit, 'Avenir Next', Arial, sans-serif" font-size="102" letter-spacing="-5">Sabe<tspan fill="#b9c6ff" font-family="Georgia, 'Times New Roman', serif" font-style="italic" letter-spacing="-3">mos</tspan></text>
+    <text x="74" y="262" font-family="Outfit, 'Avenir Next', Arial, sans-serif" font-size="44">ecologia do<tspan x="74" dy="52">conhecimento</tspan></text>
+  </g>
+</svg>

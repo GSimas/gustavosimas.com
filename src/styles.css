@@ -1294,6 +1294,9 @@ img {
   background: #0d1b28;
 }
 
+.visual-sabemos {
+  background: #1f2fc0;
+}
 .project-body {
   flex: 1;
   min-width: 0;

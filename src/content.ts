@@ -59,6 +59,16 @@ export const projects: Project[] = [
     image: "/assets/literadados-cover.svg",
   },
   {
+    title: "Sabemos",
+    category: "Tecnologia",
+    year: "2026",
+    description:
+      "Ecologia do conhecimento da UFSC: explore a produção de graduação e pós por temas, pessoas e redes, e veja como os assuntos mudam no tempo.",
+    href: "https://sabemos.gustavosimas.com/",
+    visual: "sabemos",
+    image: "/assets/sabemos-cover.svg",
+  },
+  {
     title: "Tecnogonia: criando tecnologias que nos criam",
     category: "Literatura",
     art: false,
@@ -385,6 +395,10 @@ export const projectTranslationsEn: Record<string, { title: string; description:
   Literadados: {
     title: "Literadados",
     description: "Open data on literature and reading in Brazil: awards, authors, events, publishers, bookstores and reading indicators, with a source for every number.",
+  },
+  Sabemos: {
+    title: "Sabemos",
+    description: "UFSC's knowledge ecology: explore undergraduate and graduate work through topics, people and networks, and see how subjects change over time.",
   },
   OnePDF: {
     title: "OnePDF",
