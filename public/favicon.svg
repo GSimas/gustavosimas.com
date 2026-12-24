@@ -1,10 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- The G of the logo, on both sides of the site's torn page. -->
   <clipPath id="c"><rect width="64" height="64" rx="14"/></clipPath>
+  <clipPath id="r"><path d="M33 0l3 9-6 10 5 12-5 11 6 11-4 11h32V0z"/></clipPath>
   <g clip-path="url(#c)">
     <path fill="#7410d8" d="M0 0h64v64H0z"/>
-    <path fill="#f4f3ee" d="M29 0l4 9-5 10 4 11-4 11 5 11-3 12h34V0z"/>
-    <path fill="#0b1511" d="M34 0l3 9-4 10 4 11-4 11 5 11-3 12h29V0z"/>
-    <circle cx="16" cy="32" r="8" fill="#f4f3ee"/>
-    <circle cx="49" cy="32" r="7" fill="none" stroke="#a8e935" stroke-width="4"/>
+    <path fill="#f4f3ee" d="M54.8 24.4A24 24 0 1 0 56 32V30.4H35V38.2H44.6A13.2 14.2 0 1 1 43.4 24.4Z"/>
+    <g clip-path="url(#r)">
+      <path fill="#0b1511" d="M0 0h64v64H0z"/>
+      <path fill="#a8e935" d="M54.8 24.4A24 24 0 1 0 56 32V30.4H35V38.2H44.6A13.2 14.2 0 1 1 43.4 24.4Z"/>
+    </g>
   </g>
 </svg>
